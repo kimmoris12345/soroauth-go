@@ -114,7 +114,11 @@ type FindingSeverity string
 
 // HealthStatus defines model for HealthStatus.
 type HealthStatus struct {
-	Status  string `json:"status"`
+	// Commit The git commit hash this binary was built from.
+	Commit string `json:"commit"`
+	Status string `json:"status"`
+
+	// Version The library's release tag (soroauth.Version).
 	Version string `json:"version"`
 }
 
