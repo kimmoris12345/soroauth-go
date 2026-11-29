@@ -2,6 +2,7 @@ package soroauth
 
 import (
 	"errors"
+	"fmt"
 	"testing"
 
 	"github.com/stellar/go-stellar-sdk/xdr"
@@ -122,5 +123,65 @@ func TestAuthorizedFunctionTypeCoversAllXDRValues(t *testing.T) {
 	}
 	if uncovered > 0 {
 		t.Logf("add constants for the %d uncovered function type(s) above", uncovered)
+	}
+}
+
+// TestCredentialArmStringFormats asserts %v and %s route through String, which
+// is the point of declaring the method: a CredentialArm printed in a log or an
+// error must never render as a bare string that reads like a real arm, and a
+// zero arm must render as unknown("") rather than as an empty string.
+func TestCredentialArmStringFormats(t *testing.T) {
+	cases := []struct {
+		arm  CredentialArm
+		want string
+	}{
+		{ArmSourceAccount, CredentialTypeSourceAccount},
+		{ArmAddress, CredentialTypeAddress},
+		{ArmAddressV2, CredentialTypeAddressV2},
+		{ArmAddressWithDelegates, CredentialTypeAddressWithDelegates},
+		{CredentialArm(""), `unknown("")`},
+		{CredentialArm("address_v3"), `unknown("address_v3")`},
+	}
+	for _, tc := range cases {
+		if got := fmt.Sprintf("%v", tc.arm); got != tc.want {
+			t.Errorf("%%v of CredentialArm(%q) = %q, want %q", string(tc.arm), got, tc.want)
+		}
+		if got := fmt.Sprintf("%s", tc.arm); got != tc.want {
+			t.Errorf("%%s of CredentialArm(%q) = %q, want %q", string(tc.arm), got, tc.want)
+		}
+	}
+}
+
+// TestCredentialArmStringMatchesInspect ties String to Inspect: for every
+// credentials type the SDK's enum accepts, the arm's String must equal the
+// credential_type Inspect reports for a real entry of that type. This goes
+// through Inspect itself rather than through CredentialTypeName, so the two
+// vocabularies cannot drift apart, and a new arm in the SDK with no arm here
+// fails rather than printing as unknown.
+func TestCredentialArmStringMatchesInspect(t *testing.T) {
+	var credentialsType xdr.SorobanCredentialsType
+	checked := 0
+	for v := int32(-16); v < 1024; v++ {
+		if !credentialsType.ValidEnum(v) {
+			continue
+		}
+		armType := xdr.SorobanCredentialsType(v)
+		t.Run(armType.String(), func(t *testing.T) {
+			arm := credentialTypeToArm(armType)
+			if arm == "" {
+				t.Fatalf("credentials type %v has no CredentialArm", armType)
+			}
+			info, err := Inspect(entryForArm(t, armType, 42))
+			if err != nil {
+				t.Fatalf("Inspect returned an unexpected error: %v", err)
+			}
+			if got := arm.String(); got != info.CredentialType {
+				t.Errorf("%v: String() = %q, Inspect reports %q", armType, got, info.CredentialType)
+			}
+		})
+		checked++
+	}
+	if checked != len(armBehaviors) {
+		t.Errorf("checked %d SDK credentials types, but %d arms are defined", checked, len(armBehaviors))
 	}
 }

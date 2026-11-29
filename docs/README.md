@@ -41,6 +41,9 @@ navigation.
 | [browser](browser.md)                                             | How to use soroauth from a browser page: installing and loading the wasm module, and the passkey flow.             |
 | [fixture-quickstart](fixture-quickstart.md)                       | How to run the e2e fixture contracts against a local Stellar quickstart container.                                 |
 | [reproducibility](reproducibility.md)                             | How to reproduce the released CLI binaries byte-for-byte from a tagged source checkout.                            |
+| [SBOM](SBOM.md)                                                   | How the released SBOMs are generated and signed, and how to verify one.                                            |
+| [incident_runbook](incident_runbook.md)                           | How to triage a signing or verification incident, and which error points at which cause.                           |
+| [key_compromise](key_compromise.md)                               | What to do when a signing key is suspected compromised, including rotation and re-signing steps.                   |
 
 ## Reference
 

@@ -273,8 +273,91 @@ jobs:
         run: docker pull --platform "${{ matrix.platform }}" "ghcr.io/${GITHUB_REPOSITORY}:${GITHUB_REF_NAME}"
       - name: run the documented offline commands
         run: |
-          scripts/smoke-image.sh             --image "ghcr.io/${GITHUB_REPOSITORY}:${GITHUB_REF_NAME}"             --platform "${{ matrix.platform }}"
+          scripts/smoke-image.sh \
+            --image "ghcr.io/${GITHUB_REPOSITORY}:${GITHUB_REF_NAME}" \
+            --platform "${{ matrix.platform }}"
 
+  sbom:
+    name: generate and sign SBOMs
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: download all binary artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: artifacts
+
+      # Install syft from the official release. The version is pinned and the
+      # checksum is verified before execution so a compromised CDN cannot inject
+      # a modified binary into the SBOM generation step.
+      - name: install syft
+        run: |
+          version="1.18.1"
+          url="https://github.com/anchore/syft/releases/download/v${version}/syft_${version}_linux_amd64.tar.gz"
+          checksum="066c251652221e4d44fcc4d115ce3df33a91769da38c830a8533199db2f65aab"
+          curl -fsSLo /tmp/syft.tar.gz "${url}"
+          echo "${checksum}  /tmp/syft.tar.gz" | sha256sum --check || {
+            echo "syft checksum mismatch" >&2
+            exit 1
+          }
+          tar -xzf /tmp/syft.tar.gz -C /usr/local/bin syft
+          syft version
+
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      # Generate a CycloneDX JSON SBOM for every release binary and sign each
+      # one with cosign keyless signing. The bundle file (.sbom.json.bundle)
+      # contains the certificate and the Rekor log entry, which is what
+      # `cosign verify-blob --bundle` checks during verification.
+      - name: generate and sign SBOMs
+        env:
+          COSIGN_EXPERIMENTAL: "1"
+        run: |
+          set -euo pipefail
+          mkdir -p sbom-output
+
+          for artifact_dir in artifacts/soroauth-*/; do
+            platform="${artifact_dir#artifacts/}"
+            platform="${platform%/}"
+
+            binary=""
+            for candidate in "${artifact_dir}soroauth" "${artifact_dir}soroauth.exe"; do
+              if [ -f "${candidate}" ]; then
+                binary="${candidate}"
+                break
+              fi
+            done
+            if [ -z "${binary}" ]; then
+              echo "no binary found in ${artifact_dir}" >&2
+              exit 1
+            fi
+
+            sbom_file="sbom-output/${platform}.sbom.json"
+
+            echo "generating SBOM for ${platform} from ${binary}"
+            syft "${binary}" \
+              --output cyclonedx-json="${sbom_file}" \
+              --source-name "soroauth" \
+              --source-version "${GITHUB_REF_NAME}"
+
+            echo "signing SBOM for ${platform}"
+            cosign sign-blob --yes \
+              --bundle "${sbom_file}.bundle" \
+              "${sbom_file}"
+
+            echo "generated: ${sbom_file} and ${sbom_file}.bundle"
+          done
+
+          ls -lh sbom-output/
+
+      - name: upload SBOM artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom
+          path: sbom-output/
+          retention-days: 1
 
   # Regenerates the Homebrew formula and the Nix flake release version from the
   # just-built release binaries, so a human never has to remember to bump either
@@ -585,7 +668,7 @@ jobs:
     # is only created once every artifact it names — binaries, SBOMs, Sigstore
     # bundles, the image digest and the wasm digest — has been produced,
     # attested and signed.
-    needs: [build, image, image-smoke, packaging, wasm-digest]
+    needs: [build, sbom, image, image-smoke, packaging, wasm-digest]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -669,6 +752,10 @@ jobs:
           # The exact image the image job attested and signed, so a verifier
           # never has to trust a tag.
           printf '%s\n' "${{ needs.image.outputs.digest }}" > dist/soroauth-image-digest.txt
+          # CycloneDX SBOMs and their Sigstore bundles from the sbom job.
+          if [ -d artifacts/sbom ]; then
+            cp artifacts/sbom/*.sbom.json artifacts/sbom/*.sbom.json.bundle dist/ 2>/dev/null || true
+          fi
           ls -l dist
       - name: create release
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4

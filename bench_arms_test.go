@@ -99,10 +99,15 @@ func BenchmarkDiffEntries(b *testing.B) {
 }
 
 // benchDelegateTreeSizes is the node counts the tree benchmark walks: a single
-// node, then a geometric spread up to the deepest nesting WithDelegates accepts
-// (63; the guard also visits the empty level below the leaf). The spread is what
+// node, then a geometric spread up to the deepest nesting WithDelegates
+// accepts, which is MaxDelegateDepth (hostrules.go: 54). The spread is what
 // makes super-linear growth visible — per-node cost should stay flat.
-var benchDelegateTreeSizes = []int{1, 4, 16, 63}
+//
+// The last entry was 63, which WithDelegates refuses: it returned "delegates
+// at depth 55 exceed soroauth's MaxDelegateDepth of 54", so the benchmark
+// failed rather than measuring anything. 54 is the boundary: 54 is accepted
+// and 55 is refused.
+var benchDelegateTreeSizes = []int{1, 4, 16, 54}
 
 // BenchmarkDelegateTree signs a delegate chain of a given node count and is
 // parameterised by that count, so the per-node cost of the recursive walk and

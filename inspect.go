@@ -258,6 +258,51 @@ func Inspect(entry xdr.SorobanAuthorizationEntry) (EntryInfo, error) {
 	return info, nil
 }
 
+// SigningStatus answers whether an entry still needs a signature. It has three
+// values rather than a bool because a source-account entry is neither signed
+// nor unsigned: the transaction envelope's signature covers it.
+type SigningStatus string
+
+const (
+	// SigningNotRequired is a source-account entry, which carries no
+	// signature of its own.
+	SigningNotRequired SigningStatus = "not_required"
+	// SigningComplete is an address entry whose every credential node is
+	// signed.
+	SigningComplete SigningStatus = "complete"
+	// SigningIncomplete is an address entry with at least one credential node
+	// left unsigned.
+	SigningIncomplete SigningStatus = "incomplete"
+)
+
+// SigningStatus reports whether every credential node of the inspected entry
+// carries a signature: the top-level node and, for the delegates arm, every
+// delegate at every depth. It reads the report Inspect produced rather than
+// re-walking the XDR, so it uses exactly Inspect's definition of signed: Void
+// and an empty ScvVec are unsigned.
+//
+// The check is literal, the same reading RequireAllSigned applies. CAP-71-01
+// lets an account that authenticates only through its delegates leave its
+// top-level node Void, and such an entry reports SigningIncomplete here; this
+// cannot know an account's own policy, only whether every node is signed.
+//
+// A source-account entry reports SigningNotRequired. An EntryInfo that did not
+// come from Inspect and names no known credential type reports
+// SigningIncomplete, failing closed.
+func (i EntryInfo) SigningStatus() SigningStatus {
+	switch i.CredentialType {
+	case CredentialTypeSourceAccount:
+		return SigningNotRequired
+	case CredentialTypeAddress, CredentialTypeAddressV2, CredentialTypeAddressWithDelegates:
+		if i.TopLevelSigned && allNodesSigned(i.Delegates) {
+			return SigningComplete
+		}
+		return SigningIncomplete
+	default:
+		return SigningIncomplete
+	}
+}
+
 // IsFullySigned reports whether every credential node in the entry that
 // requires a signature already carries one.
 //

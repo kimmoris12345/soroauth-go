@@ -8,6 +8,9 @@ this project adheres to
 
 ## [Unreleased]
 
+- Fix #668, #666, #665, #667: test: assert every golden vector declares the
+  current schema version, add binding failure template, mutation target, and
+  CODEOWNERS entries
 - docs: record the pre-merge supply-chain audit in CONTRIBUTING (#658)
 - docs: document the credential arm constants (#656)
 - docs: document the ci-local manifest's classification vocabulary (#660)
@@ -26,6 +29,46 @@ this project adheres to
 
 ### Added
 
+- Record every verification and risk decision the verification service makes as
+  a structured audit record, so an operator can reconstruct what was decided and
+  why. No entry, signature or secret is written to the record. (#553)
+- Add streaming batch signing over gRPC, with a per-item result so a caller
+  learns which entries succeeded rather than only that the batch failed. (#555)
+- Complete the browser extension's passkey flow, so the extension signs the same
+  entry it has explained rather than stopping at the explanation. (#556)
+- Scan published artifacts for known vulnerabilities on a schedule. (#563)
+
+- Add `EntryInfo.SigningStatus`, which reports from `Inspect`'s report whether
+  every credential node of an entry, at every delegate depth, is signed
+  (`SigningComplete`), some node is not (`SigningIncomplete`), or the entry is a
+  source-account entry that needs no signature (`SigningNotRequired`). (#675)
+
+- Add `CredentialArm.String`, returning the arm's stable identifier, the same
+  value `Inspect` reports as `credential_type`. The arm constants are now
+  declared from the `CredentialType` constants so the two cannot drift, and an
+  unknown arm renders as `unknown("<value>")` rather than an empty string.
+  (#673)
+- Add `terraform/aws`, a Terraform module that deploys the verification service
+  on AWS ECS Fargate inside a private VPC, with an internal-only load balancer
+  and a read-only container root filesystem, plus a CI job that runs
+  `terraform validate` and `terraform fmt -check` against it. (#561)
+- Generate and sign an SBOM for every published artifact with syft and cosign,
+  with a CI job that exercises the same toolchain on every push so a release
+  does not discover a broken SBOM step at tag time. `docs/SBOM.md` records how
+  the SBOMs are produced and how to verify one. (#562)
+- Add a weekly RPC fixture replay that detects drift in testnet behaviour and
+  opens an issue naming the fixtures that changed, with the recorded flows under
+  `testdata/rpcflow/` and the replay harness in `rpcflow/`. (#567)
+- Add a weekly wallet-adapter conformance run that regenerates the golden
+  vectors, fails if the committed vectors moved, and asserts the OKX wallet SDK
+  adapter still agrees with them. (#568)
+
+- Add runnable Go documentation examples across signers, policy, and threshold
+  signing. (#652, #653, #655, #654, PR #703)
+- Add `adapters/pkcs11`, a signer for HSMs and smartcards over a PKCS#11
+  binding. The user PIN is supplied by a `PINFunc` callback invoked per
+  signature and is never stored on the signer or included in any error, and the
+  adapter logs nothing. (#325)
 - Ship the cross-language conformance suite: one committed case list at
   `testdata/conformance/cases.json`, a format spec in
   `testdata/conformance/README.md`, a Go oracle under `conformance/`, and
@@ -157,12 +200,25 @@ this project adheres to
   root `go.mod`, ships `cmd/trace-transfer` for testnet with a real captured
   trace in its README, and asserts that no span carries a secret, an entry or a
   signature. (#422)
+
+- Add Go doc examples for signer chain fallback/quorum, threshold signer, policy
+  package, and document authorized function types. (#652, #653, #654, #655,
+  #703)
+
+- test: assert every golden vector declares the current schema version (#668)
+- chore: issue template for a platform-specific binding failure (#666)
+- chore: a make target for the mutation suite (#665)
+- chore: CODEOWNERS entries for the bindings and adapters (#667)
+- Fix CI on PR #701: add issue reference for commits (#668)
 - Add a per-caller token-bucket rate limit to the verification service, checked
   before the body is read and before a concurrency slot is taken. A refusal is
   `429` with `Retry-After`; `AUTH_TOKEN` accepts a comma-separated list so
   distinct clients get distinct quotas, and a new limit-rejection metric splits
   sheds by rate, concurrency and body. (#549)
 
+- Add `adapters/trezor`, a Trezor hardware-wallet signer behind a `Transport`
+  interface so the device protocol can be driven or faked without the library
+  depending on a USB stack. (#326)
 - Add mutual TLS and optional certificate pinning for the gRPC service:
   `integrations/grpc/tls.go` builds `grpc.credentials.TransportCredentials` that
   require and verify client certificates at the handshake, so an unverified
@@ -176,12 +232,13 @@ this project adheres to
   and the wrong body shape rather than only passing on a correct response.
   (#552)
 
-- Add an offline browser signing page whose assets are all local: it derives the
-  payload in the WASM core, signs with a passkey, verifies the assertion
-  locally, builds the signature ScVal with a new wasm binding, and makes no
-  request after load. A Playwright test aborts and records every request after
-  load so a CDN import or font fetch fails the run. (#557)
+- Add batched user presence for hardware and passkey signers:
+  `WithPresenceBatcher` and the `PresenceBatcher` interface let one
+  user-presence confirmation cover a batch of entries, instead of prompting per
+  entry. (#327)
 
+- Add a golden vector covering every `ScVal` argument type at its boundary
+  values, generated by the pinned JS SDK. (#310)
 - Add a Helm chart and plain Kubernetes manifests for the verification service.
   The chart runs the server from the published image, uses `/healthz` for all
   probes, separates metrics onto their own Service, and refuses to render

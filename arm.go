@@ -16,28 +16,46 @@ type CredentialArm string
 // The four SorobanCredentials arms defined by the protocol: SOURCE_ACCOUNT,
 // ADDRESS (legacy), ADDRESS_V2, and ADDRESS_WITH_DELEGATES. These are the
 // same four values CredentialTypeName reports and Inspect's credential_type
-// field carries.
+// field carries; they are declared from inspect.go's CredentialType constants
+// so the two vocabularies cannot drift apart.
 const (
 	// ArmSourceAccount represents the source account credentials arm.
 	// Preimage variant: none (the transaction envelope covers it, CAP-46-11).
 	// Address is in signed bytes: n/a.
-	ArmSourceAccount CredentialArm = "source_account"
+	ArmSourceAccount CredentialArm = CredentialTypeSourceAccount
 
 	// ArmAddress represents the legacy V1 address credentials arm.
 	// Preimage variant: ENVELOPE_TYPE_SOROBAN_AUTHORIZATION (9, CAP-46-11).
 	// Address is in signed bytes: no.
-	ArmAddress CredentialArm = "address"
+	ArmAddress CredentialArm = CredentialTypeAddress
 
 	// ArmAddressV2 represents the V2 address credentials arm.
 	// Preimage variant: ENVELOPE_TYPE_SOROBAN_AUTHORIZATION_WITH_ADDRESS (10, CAP-71-01).
 	// Address is in signed bytes: yes.
-	ArmAddressV2 CredentialArm = "address_v2"
+	ArmAddressV2 CredentialArm = CredentialTypeAddressV2
 
 	// ArmAddressWithDelegates represents the delegated signer address credentials arm.
 	// Preimage variant: ENVELOPE_TYPE_SOROBAN_AUTHORIZATION_WITH_ADDRESS (10, CAP-71-01), bound to the top-level address.
 	// Address is in signed bytes: yes.
-	ArmAddressWithDelegates CredentialArm = "address_with_delegates"
+	ArmAddressWithDelegates CredentialArm = CredentialTypeAddressWithDelegates
 )
+
+// String returns the arm's stable identifier: the same value Inspect reports
+// in EntryInfo.CredentialType for an entry of this arm (source_account,
+// address, address_v2 or address_with_delegates).
+//
+// The identifiers are stable. Logs, reports and callers match on them, so they
+// change only with a major version.
+//
+// A value that is not one of the four arms renders as unknown("<value>")
+// rather than as itself or as an empty string, so a mistyped or zero arm is
+// visible wherever it is printed and never reads as a real arm.
+func (a CredentialArm) String() string {
+	if behavior, ok := armBehaviors[a]; ok {
+		return behavior.CredentialTypeName()
+	}
+	return fmt.Sprintf("unknown(%q)", string(a))
+}
 
 // ArmBehavior defines the operations that vary by credential arm.
 // All methods are pure functions of the entry and parameters.
@@ -86,19 +104,6 @@ type ArmBehavior interface {
 
 	// ValidateForSigning checks if this arm can be signed with the given target address.
 	ValidateForSigning(creds xdr.SorobanCredentials, targetAddress string) error
-}
-
-// String returns the stable identifier for this credential arm. The returned
-// value is stable and matches the identifiers EntryInfo.CredentialType carries,
-// so it is safe to persist in config, logs, or databases and to switch on.
-// An unknown arm returns a clearly-marked unknown value instead of an empty string.
-func (a CredentialArm) String() string {
-	switch a {
-	case ArmSourceAccount, ArmAddress, ArmAddressV2, ArmAddressWithDelegates:
-		return string(a)
-	default:
-		return "unknown(" + string(a) + ")"
-	}
 }
 
 // armBehaviors holds the concrete implementations for each arm.
