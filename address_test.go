@@ -270,25 +270,33 @@ func TestParseAddressRejectsNonCanonicalEncodings(t *testing.T) {
 			address:    strings.ToUpper(account[:1]) + strings.ToLower(account[1:]),
 			wantReason: "base32 decode failed",
 		},
+		// Whitespace and '=' are outside the base32 alphabet, so strkey
+		// refuses them at the decode layer, before it reaches the
+		// canonicality check that reports "non-canonical". Both layers
+		// refuse, which is what ParseAddress documents; only which layer
+		// speaks first differs, and go-stellar-sdk v0.9.0 moved these four
+		// from the canonicality check to the decoder. The guarantee under
+		// test is the refusal and the zero-value return, asserted below for
+		// every case.
 		{
 			name:       "leading whitespace",
 			address:    " " + account,
-			wantReason: "non-canonical",
+			wantReason: "base32 decode failed",
 		},
 		{
 			name:       "trailing whitespace",
 			address:    account + " ",
-			wantReason: "non-canonical",
+			wantReason: "base32 decode failed",
 		},
 		{
 			name:       "trailing newline",
 			address:    account + "\n",
-			wantReason: "non-canonical",
+			wantReason: "base32 decode failed",
 		},
 		{
 			name:       "base32 padding",
 			address:    account + "=",
-			wantReason: "non-canonical",
+			wantReason: "base32 decode failed",
 		},
 		{
 			name:       "extra trailing character",

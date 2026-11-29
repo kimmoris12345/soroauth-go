@@ -172,7 +172,7 @@ jobs:
         run: bash .github/scripts/record-tool-versions.sh go .
 
       - name: initialize CodeQL
-        uses: github/codeql-action/init@6f2ac81f5cd81fe351a197ba0b00d91d03cd2aee # v4
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4
         with:
           languages: go
           # The security-and-quality suite for Go, rather than the narrower
@@ -187,7 +187,7 @@ jobs:
         run: go build ./...
 
       - name: analyze
-        uses: github/codeql-action/analyze@6f2ac81f5cd81fe351a197ba0b00d91d03cd2aee # v4
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4
         with:
           category: /language:go
 

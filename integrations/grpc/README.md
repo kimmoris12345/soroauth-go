@@ -39,14 +39,13 @@ go test ./...   # parity, honesty boundary, deadlines, schema sync
 ## Streaming batch signing
 
 `SignStream` is a bidirectional stream: the client sends `SignStreamRequest`
-items and receives one `SignStreamResponse` per item. It exists because a
-caller with ten thousand entries should not pay a round trip each, and because
-a unary call forces all-or-nothing error handling that is the wrong shape for a
-batch.
+items and receives one `SignStreamResponse` per item. It exists because a caller
+with ten thousand entries should not pay a round trip each, and because a unary
+call forces all-or-nothing error handling that is the wrong shape for a batch.
 
-Each request carries a caller-chosen `sequence`, echoed unchanged so results
-can be correlated even though they complete out of order. A failure is reported
-in that item's `error` field and the stream continues; the process does **not**
+Each request carries a caller-chosen `sequence`, echoed unchanged so results can
+be correlated even though they complete out of order. A failure is reported in
+that item's `error` field and the stream continues; the process does **not**
 apply `AuthorizeAll`'s all-or-nothing rule, and the proto comments say so. The
 server keeps at most 16 items in flight, so HTTP/2 flow control holds a client
 that sends faster than the server signs instead of the server buffering the

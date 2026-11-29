@@ -43,37 +43,39 @@ navigation.
 
 ## Reference
 
-| Document                                              | Answers                                                                                                   |
-| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| [analyzer-heuristics](analyzer-heuristics.md)         | What each risk-analyzer heuristic catches and what it misses.                                             |
-| [canonical-json](canonical-json.md)                   | The versioned JSON representation of an authorization entry, and what the decoder refuses.                |
-| [root-package-assessment](root-package-assessment.md) | Why the root package is not split into subpackages, with the dependency graph that settles it.            |
-| [glossary](glossary.md)                               | What credential arm, preimage, payload, nonce and delegate ordering mean, with the CAP that defines each. |
-| [security-analysis](security-analysis.md)             | How CodeQL and dependency review run in CI, and how static-analysis findings are triaged.                 |
-| [FIXTURES](FIXTURES.md)                               | What each e2e fixture contract exercises, and why none is a product.                                      |
-| [ISSUE_BACKLOG](ISSUE_BACKLOG.md)                     | The written-up work that is not done yet; `WAVE9_BACKLOG.json` is the newer Wave's source of truth.       |
-| [WAVE10_BACKLOG](WAVE10_BACKLOG.md)                   | The Wave 10 issue backlog and acceptance criteria.                                                        |
-| [WAVE11_BACKLOG](WAVE11_BACKLOG.md)                   | The Wave 11 issue backlog and acceptance criteria.                                                        |
-| [diagrams](diagrams/README.md)                        | The rendered signing-flow and delegate-tree diagrams, and their committed sources.                        |
-| [UPSTREAM_PROPOSAL](../UPSTREAM_PROPOSAL.md)          | The proposal to add a minimal auth-entry signing helper to `go-stellar-sdk` itself.                       |
+| Document                                              | Answers                                                                                                            |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [analyzer-heuristics](analyzer-heuristics.md)         | What each risk-analyzer heuristic catches and what it misses.                                                      |
+| [canonical-json](canonical-json.md)                   | The versioned JSON representation of an authorization entry, and what the decoder refuses.                         |
+| [host-rules](host-rules.md)                           | Every rule the Soroban host enforces on an entry, with its source, and the delegate tree depth and breadth limits. |
+| [root-package-assessment](root-package-assessment.md) | Why the root package is not split into subpackages, with the dependency graph that settles it.                     |
+| [glossary](glossary.md)                               | What credential arm, preimage, payload, nonce and delegate ordering mean, with the CAP that defines each.          |
+| [security-analysis](security-analysis.md)             | How CodeQL and dependency review run in CI, and how static-analysis findings are triaged.                          |
+| [muxed-addresses](muxed-addresses.md)                 | Audit of muxed account handling across every address-handling site in the library.                                 |
+| [FIXTURES](FIXTURES.md)                               | What each e2e fixture contract exercises, and why none is a product.                                               |
+| [ISSUE_BACKLOG](ISSUE_BACKLOG.md)                     | The written-up work that is not done yet; `WAVE9_BACKLOG.json` is the newer Wave's source of truth.                |
+| [WAVE10_BACKLOG](WAVE10_BACKLOG.md)                   | The Wave 10 issue backlog and acceptance criteria.                                                                 |
+| [WAVE11_BACKLOG](WAVE11_BACKLOG.md)                   | The Wave 11 issue backlog and acceptance criteria.                                                                 |
+| [diagrams](diagrams/README.md)                        | The rendered signing-flow and delegate-tree diagrams, and their committed sources.                                 |
+| [UPSTREAM_PROPOSAL](../UPSTREAM_PROPOSAL.md)          | The proposal to add a minimal auth-entry signing helper to `go-stellar-sdk` itself.                                |
 
 ## Testing and evidence
 
-| Document                                                                 | Answers                                                                                             |
-| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
-| [e2e/README](../e2e/README.md)                                           | What each live testnet scenario proves, and how the two-pass simulation flow works.                 |
-| [e2e/RESULTS](../e2e/RESULTS.md)                                         | The transaction hashes and observed credential arms from a real testnet run.                        |
-| [fuzzing](fuzzing.md)                                                    | How the fuzz targets run continuously, and how a crash becomes a committed regression seed.         |
+| Document                                                                 | Answers                                                                                                |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| [e2e/README](../e2e/README.md)                                           | What each live testnet scenario proves, and how the two-pass simulation flow works.                    |
+| [e2e/RESULTS](../e2e/RESULTS.md)                                         | The transaction hashes and observed credential arms from a real testnet run.                           |
+| [fuzzing](fuzzing.md)                                                    | How the fuzz targets run continuously, and how a crash becomes a committed regression seed.            |
 | [vulnerability-scanning](vulnerability-scanning.md)                      | Which published artifacts are scanned on a schedule, and what happens on a finding or a scanner error. |
-| [soak](soak.md)                                                          | The reported batch signing soak run: what each round asserts, and how its tolerances were measured. |
-| [parity](parity.md)                                                      | What agreement across implementations does and does not establish.                                  |
-| [rpc-fixtures](rpc-fixtures.md)                                          | How real RPC request/response pairs are recorded, scrubbed and replayed offline.                    |
-| [differential fuzzing](../testdata/differential/README.md)               | How random entries are checked across the Go, JS and Python implementations.                        |
-| [frozen divergences](../testdata/differential/regressions/README.md)     | The regression corpus of cases the implementations once disagreed on.                               |
-| [frozen vectors](../testdata/frozen/README.md)                           | The cross-version frozen vector set that must never be regenerated.                                 |
-| [wasm parity regressions](../testdata/wasm-parity/regressions/README.md) | The regression corpus replayed against the js/wasm signing core.                                    |
-| [Python parity](../testdata/parity-python/README.md)                     | How the vectors are recomputed with the Python `stellar-sdk`.                                       |
-| [Rust parity](../testdata/parity-rust/README.md)                         | How the vectors are recomputed with the `stellar-xdr` crate the host itself uses.                   |
+| [soak](soak.md)                                                          | The reported batch signing soak run: what each round asserts, and how its tolerances were measured.    |
+| [parity](parity.md)                                                      | What agreement across implementations does and does not establish.                                     |
+| [rpc-fixtures](rpc-fixtures.md)                                          | How real RPC request/response pairs are recorded, scrubbed and replayed offline.                       |
+| [differential fuzzing](../testdata/differential/README.md)               | How random entries are checked across the Go, JS and Python implementations.                           |
+| [frozen divergences](../testdata/differential/regressions/README.md)     | The regression corpus of cases the implementations once disagreed on.                                  |
+| [frozen vectors](../testdata/frozen/README.md)                           | The cross-version frozen vector set that must never be regenerated.                                    |
+| [wasm parity regressions](../testdata/wasm-parity/regressions/README.md) | The regression corpus replayed against the js/wasm signing core.                                       |
+| [Python parity](../testdata/parity-python/README.md)                     | How the vectors are recomputed with the Python `stellar-sdk`.                                          |
+| [Rust parity](../testdata/parity-rust/README.md)                         | How the vectors are recomputed with the `stellar-xdr` crate the host itself uses.                      |
 
 ## Sub-project docs
 

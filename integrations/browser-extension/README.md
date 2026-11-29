@@ -50,8 +50,8 @@ authorize": a second implementation is a second thing that can be wrong.
 The gate can do more than explain. `globalThis.soroauthExplain.sign({...})`
 renders the same panel with the **full payload SHA-256 that the authenticator
 will sign**, asks for an explicit approval, requests a passkey assertion, and
-returns the signed entry. The page supplies the uncompressed P-256 public key
-it registered with the account contract; the extension stores no keys.
+returns the signed entry. The page supplies the uncompressed P-256 public key it
+registered with the account contract; the extension stores no keys.
 
 ```js
 const { entryB64, payloadHex } = await globalThis.soroauthExplain.sign({
@@ -65,9 +65,9 @@ const { entryB64, payloadHex } = await globalThis.soroauthExplain.sign({
 ```
 
 The payload hash is compared before the authenticator is asked and again after
-the assertion returns, so a page cannot swap the entry while the dialog is
-open. The assertion must commit to that payload (challenge binding), assert
-user presence and user verification, and the DER signature is converted to the
+the assertion returns, so a page cannot swap the entry while the dialog is open.
+The assertion must commit to that payload (challenge binding), assert user
+presence and user verification, and the DER signature is converted to the
 fixed-width low-S `r || s` ScVal by the Go core — the same
 `Secp256r1SignatureScValFromDER` path the library uses. A refusal, a timeout or
 any check failure rejects the promise and no partial entry is returned.

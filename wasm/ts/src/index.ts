@@ -100,13 +100,24 @@ export interface Soroauth {
   ): string;
 
   /**
-   * Convert a WebAuthn assertion's P-256 key and DER signature into the
-   * signature ScVal a passkey smart account's __check_auth decodes. The
-   * conversion (including low-S normalisation) happens in the Go core, not
-   * here, so the browser and the library cannot disagree about the bytes.
-   * Both arguments are hex.
+   * Build the `{public_key, signature}` ScVal a passkey wallet contract
+   * decodes, from a 65-byte uncompressed SEC1 P-256 key and a 64-byte raw
+   * low-S `r || s` signature, both hex-encoded. This keeps the offline page
+   * free of a second XDR implementation.
    */
-  passkeySignature(publicKeyHex: string, signatureDerHex: string): string;
+  passkeySignature(publicKeyHex: string, signatureHex: string): string;
+
+  /**
+   * The same as passkeySignature, but from the DER signature a WebAuthn
+   * assertion actually carries (`response.signature`), whose s value may be
+   * the high-S form. The DER parse and the low-S normalisation happen in the
+   * Go core, not here, so the browser and the library cannot disagree about
+   * the bytes. Both arguments are hex.
+   */
+  passkeySignatureFromDER(
+    publicKeyHex: string,
+    signatureDerHex: string,
+  ): string;
 
   /** The structural report for an entry, as soroauth.Inspect returns it. */
   inspect(entryB64: string): Record<string, unknown>;
@@ -258,15 +269,26 @@ function wrap(raw: RawBindings): Soroauth {
       );
       return requireField(result.entryB64, "entryB64", "authorizeWithSeed");
     },
-    passkeySignature(publicKeyHex, signatureDerHex) {
+    passkeySignature(publicKeyHex, signatureHex) {
       const result = unwrap(
-        raw.passkeySignature(publicKeyHex, signatureDerHex),
+        raw.passkeySignature(publicKeyHex, signatureHex),
         "passkeySignature",
       );
       return requireField(
         result.signatureScvalB64,
         "signatureScvalB64",
         "passkeySignature",
+      );
+    },
+    passkeySignatureFromDER(publicKeyHex, signatureDerHex) {
+      const result = unwrap(
+        raw.passkeySignatureFromDER(publicKeyHex, signatureDerHex),
+        "passkeySignatureFromDER",
+      );
+      return requireField(
+        result.signatureScvalB64,
+        "signatureScvalB64",
+        "passkeySignatureFromDER",
       );
     },
     inspect(entryB64) {

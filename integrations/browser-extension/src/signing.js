@@ -10,9 +10,12 @@
  * page cannot substitute bytes while the user is looking at the dialog). A
  * mismatch throws; there is no code path that signs after a mismatch.
  *
- * The signature conversion is not implemented here. `core.passkeySignature`
- * calls the Go library's `Secp256r1SignatureScValFromDER` through wasm, so the
- * DER-to-low-S conversion has one implementation.
+ * The signature conversion is not implemented here.
+ * `core.passkeySignatureFromDER` reaches the Go library's
+ * `Secp256r1SignatureScValFromDER` through wasm, so the DER-to-low-S
+ * conversion has one implementation. (`core.passkeySignature` is the sibling
+ * entry point for a caller that already holds the raw 64-byte low-S pair; a
+ * WebAuthn assertion does not, so this file uses the DER one.)
  */
 
 /** Hex characters for a byte array. */
@@ -185,7 +188,7 @@ export async function signEntryWithPasskey({
 
   const assertion = await credentials.get({ publicKey });
   const signatureDerHex = verifyAssertion(assertion, payloadHex);
-  const signatureScvalB64 = core.passkeySignature(publicKeyHex, signatureDerHex);
+  const signatureScvalB64 = core.passkeySignatureFromDER(publicKeyHex, signatureDerHex);
   const signedEntryB64 = core.writeSignature(
     entryXdr,
     validUntilLedger,

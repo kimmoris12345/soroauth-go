@@ -4,6 +4,7 @@ package e2e
 
 import (
 	"context"
+	"errors"
 	"testing"
 
 	"github.com/stellar/go-stellar-sdk/keypair"
@@ -89,6 +90,12 @@ type scenarioSpec struct {
 	// rewrite.
 	prepare prepareFunc
 
+	// afterSign runs after AuthorizeAll and before the enforcing simulation.
+	// It exists for a scenario whose point is a malformed submission — the
+	// mixed-arm control removes one already-produced signature — without
+	// having to copy the record/sign/enforce/submit flow.
+	afterSign func(t *testing.T, entries []xdr.SorobanAuthorizationEntry) []xdr.SorobanAuthorizationEntry
+
 	// expectFailure marks a run whose point is an on-chain refusal. The
 	// enforcing simulation is skipped — it would fail locally for the very
 	// reason under test — and the submission is sized from the recording
@@ -139,6 +146,9 @@ func runScenario(t *testing.T, h *harness, spec scenarioSpec) submission {
 	signedEntries, err := soroauth.AuthorizeAll(context.Background(), entries, spec.signers, validUntil, h.passphrase)
 	if err != nil {
 		t.Fatalf("AuthorizeAll: %v", err)
+	}
+	if spec.afterSign != nil {
+		signedEntries = spec.afterSign(t, signedEntries)
 	}
 	logSignedEntries(t, signedEntries)
 
@@ -223,6 +233,13 @@ func logSignedEntries(t *testing.T, entries []xdr.SorobanAuthorizationEntry) {
 
 	for i, entry := range entries {
 		info, err := soroauth.Inspect(entry)
+		if errors.Is(err, soroauth.ErrDecodeLimit) {
+			// The delegate depth scenarios deliberately submit trees deeper
+			// than soroauth reads, to find the host's own limit. That is not a
+			// reason to stop the run; the scenario asserts what it needs.
+			t.Logf("entry %d: deeper than Inspect walks (%v); submitted as built", i, err)
+			continue
+		}
 		if err != nil {
 			t.Fatalf("inspecting signed entry %d: %v", i, err)
 		}
