@@ -18,9 +18,24 @@ type CredentialArm string
 // same four values CredentialTypeName reports and Inspect's credential_type
 // field carries.
 const (
-	ArmSourceAccount        CredentialArm = "source_account"
-	ArmAddress              CredentialArm = "address"
-	ArmAddressV2            CredentialArm = "address_v2"
+	// ArmSourceAccount represents the source account credentials arm.
+	// Preimage variant: none (the transaction envelope covers it, CAP-46-11).
+	// Address is in signed bytes: n/a.
+	ArmSourceAccount CredentialArm = "source_account"
+
+	// ArmAddress represents the legacy V1 address credentials arm.
+	// Preimage variant: ENVELOPE_TYPE_SOROBAN_AUTHORIZATION (9, CAP-46-11).
+	// Address is in signed bytes: no.
+	ArmAddress CredentialArm = "address"
+
+	// ArmAddressV2 represents the V2 address credentials arm.
+	// Preimage variant: ENVELOPE_TYPE_SOROBAN_AUTHORIZATION_WITH_ADDRESS (10, CAP-71-01).
+	// Address is in signed bytes: yes.
+	ArmAddressV2 CredentialArm = "address_v2"
+
+	// ArmAddressWithDelegates represents the delegated signer address credentials arm.
+	// Preimage variant: ENVELOPE_TYPE_SOROBAN_AUTHORIZATION_WITH_ADDRESS (10, CAP-71-01), bound to the top-level address.
+	// Address is in signed bytes: yes.
 	ArmAddressWithDelegates CredentialArm = "address_with_delegates"
 )
 
@@ -71,6 +86,19 @@ type ArmBehavior interface {
 
 	// ValidateForSigning checks if this arm can be signed with the given target address.
 	ValidateForSigning(creds xdr.SorobanCredentials, targetAddress string) error
+}
+
+// String returns the stable identifier for this credential arm. The returned
+// value is stable and matches the identifiers EntryInfo.CredentialType carries,
+// so it is safe to persist in config, logs, or databases and to switch on.
+// An unknown arm returns a clearly-marked unknown value instead of an empty string.
+func (a CredentialArm) String() string {
+	switch a {
+	case ArmSourceAccount, ArmAddress, ArmAddressV2, ArmAddressWithDelegates:
+		return string(a)
+	default:
+		return "unknown(" + string(a) + ")"
+	}
 }
 
 // armBehaviors holds the concrete implementations for each arm.
