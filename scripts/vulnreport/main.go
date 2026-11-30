@@ -245,7 +245,7 @@ func issueBody(f Finding) string {
 	return b.String()
 }
 
-func appendSummary(path, threshold string, findings, above, below []Finding) error {
+func appendSummary(path, threshold string, findings, above, below []Finding) (err error) {
 	var b strings.Builder
 	fmt.Fprintf(&b, "\n## Published-artifact vulnerability scan\n\n")
 	fmt.Fprintf(&b, "Threshold for opening an issue: **%s**. Findings below it are recorded here and no issue is opened.\n\n", threshold)
@@ -269,16 +269,23 @@ func appendSummary(path, threshold string, findings, above, below []Finding) err
 	if err != nil {
 		return fmt.Errorf("opening the summary: %w", err)
 	}
-	if _, err := io.WriteString(file, b.String()); err != nil {
-		file.Close()
-		return fmt.Errorf("writing the summary: %w", err)
-	}
-	// Close is checked rather than deferred: this handle is writable, so a
-	// buffered write can only surface its failure here (a full disk being the
-	// usual way). Discarding that error reports a truncated scan summary as a
-	// complete one, which is the opposite of what this tool is for.
-	if err := file.Close(); err != nil {
-		return fmt.Errorf("closing the summary: %w", err)
+	// The handle is writable, so a buffered write can only surface its failure
+	// at Close -- a full disk being the usual way -- and discarding that error
+	// reports a truncated scan summary as a complete one, which is the
+	// opposite of what this tool is for.
+	//
+	// Checking it in a deferred closure rather than inline is what covers
+	// every path with exactly one Close. The inline form needed a second,
+	// unchecked Close on the write-error path, which is the same defect one
+	// line further down.
+	defer func() {
+		closeErr := file.Close()
+		if closeErr != nil && err == nil {
+			err = fmt.Errorf("closing the summary: %w", closeErr)
+		}
+	}()
+	if _, writeErr := io.WriteString(file, b.String()); writeErr != nil {
+		return fmt.Errorf("writing the summary: %w", writeErr)
 	}
 	return nil
 }
