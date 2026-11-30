@@ -40,6 +40,22 @@ jobs:
           fi
       - name: vet
         run: go vet ./...
+      - name: check mutable action references
+        run: |
+          # Issue #662 asked for this to catch every unpinned reference, not
+          # just tag-shaped ones: the previous pattern only matched @v<digit>,
+          # so @main, @master or a branch name passed. It now requires a
+          # 40-character commit SHA on every `uses:`.
+          #
+          # The pattern is anchored at the start of the line so it matches YAML
+          # keys only, and not the lines of this script itself -- which is what
+          # the old `grep -vE 'grep -rn'` filter was working around.
+          if grep -rn --include='*.yml' -E '^[[:space:]]*(-[[:space:]]+)?uses:[[:space:]]' .github/workflows/ \
+               | grep -vE 'uses:[[:space:]]+\./' \
+               | grep -vE '@[0-9a-f]{40}'; then
+            echo "::error ::action references not pinned to a 40-character commit SHA"
+            exit 1
+          fi
       # The e2e files sit behind a build tag, so `go vet ./...` never
       # compiles them. Two breakages reached main through that gap: a
       # deploy helper calling a txnbuild function that does not exist, and

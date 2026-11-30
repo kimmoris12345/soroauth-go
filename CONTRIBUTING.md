@@ -183,6 +183,7 @@ rather than across several documents. Run `make help` for the list.
 | Target               | What it runs                                                                                          |
 | -------------------- | ----------------------------------------------------------------------------------------------------- |
 | `make` (default)     | `fmt`, `vet` and `test`                                                                               |
+| `make audit`         | the supply-chain scan over `origin/main..HEAD` (the required check runs the same script)              |
 | `make fmt`           | fails if `gofmt -l .` reports anything                                                                |
 | `make vet`           | `go vet ./...`                                                                                        |
 | `make test`          | `go test ./...`                                                                                       |
