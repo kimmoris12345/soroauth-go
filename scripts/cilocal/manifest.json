@@ -616,6 +616,11 @@
     },
     "vulnerability-scan.yml/published-artifacts": {
       "skip": "scans the published image, npm package and Go module, which only exist in their registries; it also files issues through the GitHub API"
+    },
+    "ci-adapters.yml/azurekv": {
+      "requires": [
+        "go"
+      ]
     }
   }
 }

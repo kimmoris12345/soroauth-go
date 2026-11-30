@@ -88,16 +88,19 @@ func TestVerifyEntryGoldenVectors(t *testing.T) {
 				t.Fatalf("VerifyEntry: %v", err)
 			}
 
-			// A vector with no signing steps is recorded unsigned, so nothing
-			// ever wrote an expiration onto it and the engine rebuilds over 0.
-			// Only a vector that was signed carries the recorded expiration.
-			wantLedger := uint32(0)
-			if len(v.Steps) > 0 {
-				wantLedger = v.ValidUntilLedger
+			// The engine must rebuild the payload over the expiration the
+			// entry itself carries, so the expectation is read off the entry
+			// rather than guessed from the vector's metadata. A vector's
+			// recorded valid_until_ledger is not it: an unsigned vector never
+			// had one written, while a wrapped delegates entry carries one
+			// even with no signing step.
+			info, err := Inspect(signed)
+			if err != nil {
+				t.Fatalf("Inspect: %v", err)
 			}
-			if report.ValidUntilLedger != wantLedger {
+			if report.ValidUntilLedger != info.ValidUntilLedger {
 				t.Errorf("rebuilt over expiration %d, want the entry's stored %d",
-					report.ValidUntilLedger, wantLedger)
+					report.ValidUntilLedger, info.ValidUntilLedger)
 			}
 			if len(report.Nodes) == 0 {
 				t.Fatal("entry reported no credential nodes")

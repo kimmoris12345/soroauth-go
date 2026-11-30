@@ -521,6 +521,7 @@
     "teardowns",
     "test",
     "testdata",
+    "testentry",
     "testnet",
     "timelock",
     "timeout",
