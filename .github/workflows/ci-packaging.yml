@@ -41,8 +41,8 @@ permissions:
 jobs:
   homebrew:
     name: homebrew (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
     timeout-minutes: 20
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
@@ -116,8 +116,8 @@ jobs:
 
   nix:
     name: nix (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
     timeout-minutes: 20
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:

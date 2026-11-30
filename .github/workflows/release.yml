@@ -21,6 +21,7 @@ jobs:
   release-preflight:
     name: release preflight
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       actions: read
       contents: read
@@ -47,6 +48,7 @@ jobs:
   golden-drift:
     name: golden vectors are reproducible
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
@@ -82,6 +84,7 @@ jobs:
     name: reproducible wasm digest
     needs: [golden-drift, release-preflight]
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -105,6 +108,7 @@ jobs:
     name: build binaries
     needs: [golden-drift, release-preflight]
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       matrix:
         goos: [linux, darwin, windows]
@@ -198,6 +202,7 @@ jobs:
     name: build and publish container image
     needs: [golden-drift, release-preflight]
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       # The digest of what was actually pushed, e.g. sha256:abc…. The release
       # job publishes it as an asset so verification can address the exact
@@ -254,6 +259,7 @@ jobs:
     name: published image runs (${{ matrix.platform }})
     needs: image
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -281,6 +287,7 @@ jobs:
     name: generate and sign SBOMs
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
@@ -368,6 +375,7 @@ jobs:
     name: regenerate formula and flake
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -446,6 +454,7 @@ jobs:
     name: parity suites before publish
     needs: [golden-drift, release-preflight]
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
@@ -484,6 +493,7 @@ jobs:
     name: publish @soroauth/wasm
     needs: [release-preflight, wasm-parity]
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment: npm
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -553,6 +563,7 @@ jobs:
     name: publish @soroauth/node
     needs: [release-preflight, node-prebuilds]
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     environment: npm
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -620,6 +631,7 @@ jobs:
     name: build and publish documentation site
     needs: golden-drift
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -671,6 +683,7 @@ jobs:
     # attested and signed.
     needs: [build, sbom, image, image-smoke, packaging, wasm-digest]
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:

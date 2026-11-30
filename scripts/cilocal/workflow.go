@@ -37,6 +37,16 @@ type Job struct {
 	Name     string
 	If       string
 	Steps    []Step
+
+	// TimeoutMinutes is the job-level timeout-minutes, nil when the workflow
+	// sets none. A step-level timeout does not set it: GitHub caps a job
+	// without one at the 6-hour runner default, so a hung job burns the whole
+	// budget before CI gives up.
+	TimeoutMinutes *int
+
+	// Uses is set for a job that calls a reusable workflow, which declares its
+	// own timeouts in the called file rather than here.
+	Uses string
 }
 
 // Key is the manifest key that classifies the job.
@@ -62,11 +72,13 @@ type defaultsDoc struct {
 }
 
 type jobDoc struct {
-	Name     string            `yaml:"name"`
-	If       string            `yaml:"if"`
-	Env      map[string]string `yaml:"env"`
-	Defaults defaultsDoc       `yaml:"defaults"`
-	Steps    []stepDoc         `yaml:"steps"`
+	Name           string            `yaml:"name"`
+	If             string            `yaml:"if"`
+	TimeoutMinutes *int              `yaml:"timeout-minutes"`
+	Uses           string            `yaml:"uses"`
+	Env            map[string]string `yaml:"env"`
+	Defaults       defaultsDoc       `yaml:"defaults"`
+	Steps          []stepDoc         `yaml:"steps"`
 }
 
 type stepDoc struct {
@@ -98,7 +110,7 @@ func ParseWorkflow(file string, data []byte) (Workflow, error) {
 		if err := doc.Jobs.Content[i+1].Decode(&jd); err != nil {
 			return wf, fmt.Errorf("%s: job %s: %w", file, id, err)
 		}
-		job := Job{Workflow: file, ID: id, Name: jd.Name, If: jd.If}
+		job := Job{Workflow: file, ID: id, Name: jd.Name, If: jd.If, TimeoutMinutes: jd.TimeoutMinutes, Uses: jd.Uses}
 		if job.Name == "" {
 			job.Name = id
 		}

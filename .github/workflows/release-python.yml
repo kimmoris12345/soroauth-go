@@ -26,6 +26,7 @@ permissions:
 jobs:
   guard:
     name: refuse to proceed off a version tag
+    timeout-minutes: 20
     runs-on: ubuntu-latest
     steps:
       - name: enforce tag ref
@@ -54,6 +55,7 @@ jobs:
     name: build sdist
     needs: guard
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -99,6 +101,7 @@ jobs:
             goarch: arm64
             audit: delocate
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
@@ -174,6 +177,7 @@ jobs:
           - target: darwin-arm64
             os: macos-14
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -197,6 +201,7 @@ jobs:
     name: publish to PyPI
     needs: [sdist, wheels, smoke]
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     # Only on a version tag; a workflow_dispatch run stops short of
     # publish. The environment gate on the PyPI side is also configured
     # against this workflow + the `pypi` environment below.
@@ -256,7 +261,7 @@ jobs:
           - target: darwin-arm64
             os: macos-14
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0

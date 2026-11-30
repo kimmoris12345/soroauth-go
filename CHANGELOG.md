@@ -31,6 +31,14 @@ this project adheres to
 
 - Add `timeout-minutes` bounds to CI workflow jobs and enforce workflow timeouts
   in `scripts/cilocal` tests. (#663, PR #706)
+- Give every job in every workflow a job-level `timeout-minutes`, and enforce it
+  with a meta-check in `scripts/cilocal` so a job added without one fails the
+  build. GitHub's default for a job that omits it is the 6-hour runner maximum,
+  so one hung job otherwise holds a runner for six hours. The check reads the
+  workflows through the package's own parser, rejects a step-level
+  `timeout-minutes` as a substitute for the job-level one, holds each job to a
+  120-minute ceiling, and fails rather than passing vacuously if it parses no
+  jobs. (#663, PR #705)
 - Extend the golden vector set to 30 cases, covering all four credential arms
   across the contract-fn, create-contract and create-contract-v2 invocation
   types, plus boundary cases (empty argument lists, expiration 1 and the
