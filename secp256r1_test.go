@@ -134,3 +134,86 @@ func TestSecp256r1SignatureScValFromDERMatchesRawEncoding(t *testing.T) {
 		t.Fatal("the DER-derived ScVal differs from the raw encoding")
 	}
 }
+
+// TestSecp256r1RefusesOutOfRangeAndTrailingBytes covers the two fail-closed
+// guarantees ParseSecp256r1Signature and ParseDERECDSASignature state in their
+// doc comments but that the length-only malformed cases above do not reach: a
+// scalar outside [1, n-1], and a DER value that decodes on a prefix with bytes
+// left over. Both are the shapes an attacker controls — a 64-byte signature is
+// the right length whatever the scalars are, and `asn1.Unmarshal` succeeds on a
+// well-formed prefix — so without these the range check and the trailing-byte
+// check could both be deleted with every other test still passing.
+func TestSecp256r1RefusesOutOfRangeAndTrailingBytes(t *testing.T) {
+	order := elliptic.P256().Params().N
+
+	fixedWidth := func(r, s *big.Int) []byte {
+		out := make([]byte, Secp256r1SignatureSize)
+		r.FillBytes(out[:32])
+		s.FillBytes(out[32:])
+		return out
+	}
+
+	t.Run("fixed width scalars outside the curve order", func(t *testing.T) {
+		for name, signature := range map[string][]byte{
+			"r is zero":          fixedWidth(big.NewInt(0), big.NewInt(9)),
+			"s is zero":          fixedWidth(big.NewInt(9), big.NewInt(0)),
+			"both are zero":      fixedWidth(big.NewInt(0), big.NewInt(0)),
+			"r equals the order": fixedWidth(order, big.NewInt(9)),
+			"s equals the order": fixedWidth(big.NewInt(9), order),
+		} {
+			t.Run(name, func(t *testing.T) {
+				if len(signature) != Secp256r1SignatureSize {
+					t.Fatalf("probe is %d bytes, want %d: the point is that the length is right",
+						len(signature), Secp256r1SignatureSize)
+				}
+				if _, _, err := ParseSecp256r1Signature(signature); err == nil {
+					t.Error("ParseSecp256r1Signature accepted an out-of-range scalar")
+				}
+			})
+		}
+	})
+
+	t.Run("DER scalars outside the curve order", func(t *testing.T) {
+		for name, scalars := range map[string][2]*big.Int{
+			"r is zero":          {big.NewInt(0), big.NewInt(9)},
+			"s is zero":          {big.NewInt(9), big.NewInt(0)},
+			"r equals the order": {order, big.NewInt(9)},
+			"s equals the order": {big.NewInt(9), order},
+			"r is negative":      {big.NewInt(-1), big.NewInt(9)},
+		} {
+			t.Run(name, func(t *testing.T) {
+				der, err := asn1.Marshal(struct{ R, S *big.Int }{scalars[0], scalars[1]})
+				if err != nil {
+					t.Fatal(err)
+				}
+				if _, _, err := ParseDERECDSASignature(der); err == nil {
+					t.Error("ParseDERECDSASignature accepted an out-of-range scalar")
+				}
+			})
+		}
+	})
+
+	t.Run("DER with trailing bytes", func(t *testing.T) {
+		der, err := asn1.Marshal(struct{ R, S *big.Int }{big.NewInt(7), big.NewInt(9)})
+		if err != nil {
+			t.Fatal(err)
+		}
+		// The prefix alone must parse, or this proves nothing about the
+		// trailing bytes being what the refusal is about.
+		if _, _, err := ParseDERECDSASignature(der); err != nil {
+			t.Fatalf("well-formed DER rejected, so the probe below is not isolating trailing bytes: %v", err)
+		}
+		for name, suffix := range map[string][]byte{
+			"one zero byte":     {0x00},
+			"two bytes":         {0x00, 0xff},
+			"a second SEQUENCE": der,
+		} {
+			t.Run(name, func(t *testing.T) {
+				withTrailing := append(append([]byte{}, der...), suffix...)
+				if _, _, err := ParseDERECDSASignature(withTrailing); err == nil {
+					t.Errorf("ParseDERECDSASignature accepted %d trailing byte(s)", len(suffix))
+				}
+			})
+		}
+	})
+}
