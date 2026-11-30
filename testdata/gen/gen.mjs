@@ -484,6 +484,35 @@ const addressCredentials = (label, nonce) =>
     signature: xdr.ScVal.scvVec([]),
   });
 
+// A V2 entry whose credential address is a C… contract: a smart account that
+// authenticates through its own __check_auth, so the signature shape is the
+// contract's business rather than the protocol's.
+//
+// It is recorded unsigned, like the source-account cases, because no keypair
+// can sign for a contract: the JS reference has nothing to produce here. What
+// the vector pins is the unsigned entry's bytes and that its credential
+// address is a contract.
+//
+// It exists because every other vector names a classic G account, and the
+// host treats the two differently: check_account_authentication requires a
+// classic account's signature to be the AccountEd25519Signature vector
+// (account_contract.rs), while a custom account's signature is whatever its
+// __check_auth decodes -- a passkey's {public_key, signature} map, for
+// instance. A fixture with a G address therefore cannot stand in for a smart
+// account, and the browser passkey example needs one that can.
+const contractCredentialEntry = ({ contractLabel, nonce, invocation }) =>
+  new xdr.SorobanAuthorizationEntry({
+    rootInvocation: invocation,
+    credentials: xdr.SorobanCredentials.sorobanCredentialsAddressV2(
+      new xdr.SorobanAddressCredentials({
+        address: contractAddress(contractLabel),
+        nonce: xdr.Int64(nonce),
+        signatureExpirationLedger: 0,
+        signature: xdr.ScVal.scvVec([]),
+      }),
+    ),
+  });
+
 // A source-account entry passes through unchanged.
 const sourceAccountEntry = (signerLabel) =>
   new xdr.SorobanAuthorizationEntry({
@@ -546,6 +575,19 @@ const CASES = [
         authV2: true,
       }),
     steps: [{ signerLabel: SIGNER_1, forAddress: null }],
+  },
+  // V2 arm, contract (C…) credential address: a smart account. Unsigned, with
+  // no step, because no keypair signs for a contract.
+  {
+    name: "v2_contract_address_testnet",
+    networkPassphrase: Networks.TESTNET,
+    entry: () =>
+      contractCredentialEntry({
+        contractLabel: "soroauth-vector-smart-account",
+        nonce: NONCE_ORDINARY,
+        invocation: invocationWithManyArgTypes(),
+      }),
+    steps: [],
   },
   // §5.9 case 4: V2 arm, sub-invocation tree.
   {

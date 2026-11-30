@@ -22,12 +22,21 @@ import { chromium } from "playwright";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "..", "..");
+// A contract-credential vector, not a classic-account one. A passkey signature
+// is a {public_key, signature} map that the account's own __check_auth decodes,
+// and a classic G… account does not have one: the host's
+// check_account_authentication requires an ed25519 AccountEd25519Signature
+// vector there, so AuthorizeEntry refuses to write a passkey signature onto a
+// G… node ("a classic account's signature is ScValTypeScvMap, not the account
+// signature vector"). Signing a G… vector with a passkey produced an entry the
+// host would have rejected, so the page now signs for a smart account, which
+// is what a passkey authenticates.
 const VECTOR = JSON.parse(
-  readFileSync(join(ROOT, "testdata", "vectors", "v2_single_testnet.json"), "utf8"),
+  readFileSync(join(ROOT, "testdata", "vectors", "v2_contract_address_testnet.json"), "utf8"),
 );
 // The vector's top-level credential address. writeSignature targets a node by
 // address; this page asks the operator for it rather than guessing.
-const WALLET = "GC33NWBJFXQSQMD3AMHTFEFT36IH5ZBG24L5RZMQGKO2SPBTVB74VZI5";
+const WALLET = "CBNVN6AYJAVSVCYE3JYKEAZMYRVYEYWRFYXENVJLFXO534GUIW6BD7OT";
 
 const MIME = {
   ".html": "text/html; charset=utf-8",

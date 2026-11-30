@@ -37,6 +37,21 @@ this project adheres to
 - Complete the browser extension's passkey flow, so the extension signs the same
   entry it has explained rather than stopping at the explanation. (#556)
 - Scan published artifacts for known vulnerabilities on a schedule. (#563)
+- Add a golden vector whose credential address is a `C…` contract,
+  `v2_contract_address_testnet`, and point the browser passkey example's offline
+  test at it. Every other vector names a classic `G…` account, and the host
+  treats the two differently: `check_account_authentication` requires a classic
+  account's signature to be the ed25519 `AccountEd25519Signature` vector, while
+  a custom account's signature is whatever its `__check_auth` decodes — for a
+  passkey, a `{public_key, signature}` map. The example was signing a `G…`
+  vector with a passkey, which produced an entry the host would have rejected
+  and which the delegate-tree validation added in #715 now refuses outright. The
+  vector is recorded unsigned, because no keypair can sign for a contract.
+- Keep the offline page's fixture honest from `vet and test`, with a Go test
+  that writes a real passkey signature from the committed passkey vector onto
+  the fixture's credential node. The Playwright job that caught this is
+  `paths:`-filtered, so it shows no check row at all on a pull request that does
+  not touch its paths, and could go red unnoticed.
 
 - `CheckEnvelopeCorrespondence` verifies that each authorization entry's root
   invocation matches the `InvokeHostFunction` operation it accompanies field by

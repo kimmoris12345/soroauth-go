@@ -88,9 +88,16 @@ func TestVerifyEntryGoldenVectors(t *testing.T) {
 				t.Fatalf("VerifyEntry: %v", err)
 			}
 
-			if report.ValidUntilLedger != v.ValidUntilLedger {
+			// A vector with no signing steps is recorded unsigned, so nothing
+			// ever wrote an expiration onto it and the engine rebuilds over 0.
+			// Only a vector that was signed carries the recorded expiration.
+			wantLedger := uint32(0)
+			if len(v.Steps) > 0 {
+				wantLedger = v.ValidUntilLedger
+			}
+			if report.ValidUntilLedger != wantLedger {
 				t.Errorf("rebuilt over expiration %d, want the entry's stored %d",
-					report.ValidUntilLedger, v.ValidUntilLedger)
+					report.ValidUntilLedger, wantLedger)
 			}
 			if len(report.Nodes) == 0 {
 				t.Fatal("entry reported no credential nodes")
@@ -104,7 +111,15 @@ func TestVerifyEntryGoldenVectors(t *testing.T) {
 			wantVerified := signedAddresses(t, v)
 			for i, node := range report.Nodes {
 				want := VerdictUnsigned
-				if wantVerified[node.Address] {
+				switch {
+				case strings.HasPrefix(node.Address, "C"):
+					// A C… node names a contract. Only that contract's
+					// __check_auth decides whether its signature is valid, so
+					// the engine cannot check it offline whatever is stored,
+					// and cannot_check is the correct verdict rather than a
+					// failure to verify.
+					want = VerdictCannotCheck
+				case wantVerified[node.Address]:
 					want = VerdictVerified
 				}
 				if node.Verdict != want {
@@ -113,12 +128,20 @@ func TestVerifyEntryGoldenVectors(t *testing.T) {
 				}
 			}
 
-			// The report must never call a golden vector invalid or
-			// cannot-check: every vector's nodes are classic account signatures.
+			// The report must never call a golden vector invalid: a vector is
+			// the reference, so a signature it records has to verify.
+			//
+			// cannot_check is refused for a classic G… account, whose
+			// signature the engine can always check, but allowed for a C…
+			// contract, where by design only __check_auth can.
 			for i, node := range report.Nodes {
-				if node.Verdict == VerdictInvalid || node.Verdict == VerdictCannotCheck {
-					t.Errorf("node %d (%s) verdict %q (%s); a golden vector must never be %q or %q",
-						i, node.Address, node.Verdict, node.Reason, VerdictInvalid, VerdictCannotCheck)
+				if node.Verdict == VerdictInvalid {
+					t.Errorf("node %d (%s) verdict %q (%s); a golden vector must never be %q",
+						i, node.Address, node.Verdict, node.Reason, VerdictInvalid)
+				}
+				if node.Verdict == VerdictCannotCheck && !strings.HasPrefix(node.Address, "C") {
+					t.Errorf("node %d (%s) verdict %q (%s); only a C… contract node may be %q",
+						i, node.Address, node.Verdict, node.Reason, VerdictCannotCheck)
 				}
 			}
 
