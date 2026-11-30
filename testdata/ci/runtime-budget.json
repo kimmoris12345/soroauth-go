@@ -9,6 +9,8 @@
     "links.yml"
   ],
   "excluded": {
+    "advisory-scanning.yml": "advisory scan; reports dependency advisories and is not a required check, so it does not gate the pull-request critical path",
+    "branch-protection-drift.yml": "scheduled/manual workflow; compares the live ruleset against the committed policy and does not gate PRs",
     "ci-action.yml": "path-filtered or push-only advisory workflow; does not gate every PR",
     "ci-adapters.yml": "path-filtered or push-only advisory workflow; does not gate every PR",
     "ci-browser-offline.yml": "path-filtered PR workflow; excluded from always-on PR budget by design",
@@ -36,6 +38,7 @@
     "release.yml": "release workflow; runs on tags/manual dispatch, not PRs",
     "reproducible.yml": "scheduled/manual release verification workflow; not a PR gate",
     "rpc-drift.yml": "scheduled/manual weekly RPC replay; reports testnet drift and does not gate PRs",
+    "secret-scanning.yml": "advisory scan over full history; reports findings and is not a required check",
     "terraform.yml": "path-filtered PR workflow; excluded from always-on PR budget by design",
     "verify-release.yml": "manual release verification workflow; not a PR gate",
     "vulnerability-scan.yml": "scheduled/manual workflow; scans artifacts already published to their registries and does not gate PRs",

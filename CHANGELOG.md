@@ -32,6 +32,34 @@ this project adheres to
 
 ### Added
 
+- Classify this branch's three new workflows in the pull-request runtime budget
+  registry, and give every supply-chain finding a SARIF location. GitHub code
+  scanning rejects an entire SARIF run when any one result has no location
+  (`locationFromSarifResult: expected at least one location`), and three
+  findings named no file -- the dependency-change warning and, more seriously,
+  the known-malicious-package and campaign-indicator blocks. Each now leads with
+  the file it concerns, and the writer reports anything still unlocated against
+  the scanner itself rather than emitting a run the upload will refuse. (#709,
+  #713)
+- Give the advisory scan a written policy, `.github/advisory-policy.json`, and
+  apply it in `advisory_scan_report.py`. A finding fails the build only when it
+  comes from a lockfile whose contents reach a consumer of this library and its
+  advisory is not acknowledged there with a reason and the command that
+  establishes it. Previously any advisory in any of the 22 lockfiles in the
+  repository failed the job, including the e2e Rust test contract's `Cargo.lock`
+  and Node dev dependencies, so the job could never pass and therefore gated
+  nothing. A missing or malformed policy is an error, not a clean scan. (#709)
+- Bump `github.com/klauspost/compress` to 1.20.2 for GO-2026-6865, a panic on
+  two-block frames. The advisory names `compress/fse` and `compress/huff0`, and
+  `go list -deps` puts both in this module's build graph, reached through
+  `go-stellar-sdk/xdr` -> `compress/zstd` -> `huff0` -- the path that decodes
+  untrusted XDR. Also bump `golang.org/x/crypto` to 0.56.0, which clears
+  GO-2026-6354 and GO-2026-6355; those name `x/crypto/ssh`, which is not in the
+  graph, so the bump removes noise rather than exposure. (#709)
+- Set `GOTOOLCHAIN: auto` on the advisory scan step. `setup-go` exports
+  `GOTOOLCHAIN=local`, which made osv-scanner's call analysis fail on five
+  modules, so reachability was unavailable and every advisory was reported as
+  though the vulnerable code were called. (#709)
 - Add `timeout-minutes` bounds to CI workflow jobs and enforce workflow timeouts
   in `scripts/cilocal` tests. (#663, PR #706)
 - Give every job in every workflow a job-level `timeout-minutes`, and enforce it
@@ -84,6 +112,22 @@ this project adheres to
 - Add `EstimateEntrySignatureDelta`, which reports a `SignatureSizeEstimate` for
   how much a signature adds to an entry, so the resource-fee impact of signing
   can be accounted for before a transaction is assembled. (#306)
+- Commit the branch protection and ruleset configuration as
+  `.github/branch-protection.json` and add a drift check that compares it with
+  the repository's live settings and reports any difference. (#628)
+- Scan the full git history for committed secrets with gitleaks. The config
+  extends gitleaks' default ruleset rather than replacing it, and adds a rule
+  for a Stellar `S…` secret seed, which the default rules do not detect: a
+  strkey's base32 body does not clear the generic-api-key entropy threshold, and
+  an ed25519 seed is the one secret in this repository that signs transactions.
+  Public strkeys are allowlisted by a prefix-restricted regex (`G`, `C`, `M`,
+  `T`, `X`, `L`, `B`) rather than by path, so a seed committed into an
+  allowlisted file still trips the scan; `S` is deliberately excluded. (#629)
+- Scan every lockfile in the repository for known vulnerabilities with
+  osv-scanner, walking the tree so the nested modules under `adapters/`,
+  `bindings/`, `examples/`, `integrations/`, `mutation/`, `server/` and
+  `testdata/` are covered. The job distinguishes a scanner fault from a finding
+  and refuses to report a clean scan when no report was written. (#630)
 - Record every verification and risk decision the verification service makes as
   a structured audit record, so an operator can reconstruct what was decided and
   why. No entry, signature or secret is written to the record. (#553)

@@ -35,7 +35,10 @@
     "rpc-drift.yml",
     "terraform.yml",
     "wallet-conformance.yml",
-    "vulnerability-scan.yml"
+    "vulnerability-scan.yml",
+    "advisory-scanning.yml",
+    "branch-protection-drift.yml",
+    "secret-scanning.yml"
   ],
   "plumbing": [
     "actions/checkout",
@@ -627,6 +630,70 @@
       "requires": [
         "go"
       ]
+    },
+    "advisory-scanning.yml/advisory-scan": {
+      "requires": [
+        "go"
+      ],
+      "steps": {
+        "Install osv-scanner": {
+          "skip": "downloads a release binary from GitHub; the local runner stays offline"
+        },
+        "Scan every lockfile in the repository": {
+          "skip": "needs the osv-scanner binary the skipped step installs, and queries the OSV API"
+        },
+        "Report findings and fail on issues": {
+          "skip": "reads the report the skipped scan would have written"
+        },
+        "Upload advisory scan results": {
+          "skip": "uploads to the workflow run"
+        },
+        "Explain the failure": {
+          "skip": "writes a run annotation for a failure that cannot happen locally"
+        }
+      }
+    },
+    "branch-protection-drift.yml/drift-detection": {
+      "requires": [],
+      "steps": {
+        "Read live branch protection from GitHub API": {
+          "skip": "reads the repository's live settings through the API with the run's token"
+        },
+        "Compare live vs committed configuration": {
+          "skip": "compares against the live settings the skipped step would have read"
+        },
+        "Fail if drift detected": {
+          "skip": "writes a run annotation"
+        },
+        "Comment on PR if drift detected": {
+          "skip": "comments on the pull request"
+        },
+        "Post drift report as PR comment": {
+          "skip": "comments on the pull request"
+        },
+        "Upload drift report as artifact": {
+          "skip": "uploads to the workflow run"
+        }
+      }
+    },
+    "secret-scanning.yml/secret-scan": {
+      "requires": [
+        "git"
+      ],
+      "steps": {
+        "Install gitleaks": {
+          "skip": "downloads a release tarball from GitHub; the local runner stays offline"
+        },
+        "Run gitleaks full history scan": {
+          "skip": "needs the gitleaks binary the skipped step installs"
+        },
+        "Upload SARIF results": {
+          "skip": "uploads to GitHub code scanning"
+        },
+        "Check for non-allowlisted secrets": {
+          "skip": "reads the report the skipped scan would have written"
+        }
+      }
     }
   }
 }

@@ -1,0 +1,92 @@
+name: Branch Protection Drift Detection
+
+on:
+  # pull_request and push are disabled: the drift check reads branch
+  # protection through the API, which GITHUB_TOKEN cannot do -- it needs a
+  # PAT with admin:read. Until that secret exists the job cannot pass, and
+  # gating every pull request on it would block the repository.
+  schedule:
+    # Run daily at 02:00 UTC
+    - cron: '0 2 * * *'
+  # pull_request:
+  # types: [opened, synchronize, reopened, ready_for_review]
+  # branches: [main]
+  # push:
+  # branches: [main]
+
+permissions:
+  # `branches: write` was here and is not a valid Actions permission scope,
+  # which made this workflow file invalid. Reading branch protection needs a
+  # token with admin rights that GITHUB_TOKEN does not carry -- see the note on
+  # the triggers below.
+  contents: read
+  issues: write
+
+jobs:
+  drift-detection:
+    name: Detect branch protection drift
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Read live branch protection from GitHub API
+        id: live
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          protection=$(gh api repos/${{ github.repository }}/branches/main/protection --jq '.')
+          echo "live_protection_json=$protection" >> $GITHUB_OUTPUT
+
+      - name: Read committed branch protection
+        id: committed
+        run: |
+          protection=$(cat .github/branch-protection.json)
+          echo "committed_protection_json=$protection" >> $GITHUB_OUTPUT
+
+      - name: Compare live vs committed configuration
+        id: compare
+        run: python3 .github/scripts/branch_protection_drift.py
+
+      - name: Fail if drift detected
+        if: steps.compare.outputs.drift_detected == 'true'
+        run: |
+          echo "::error ::Branch protection drift detected"
+          exit 1
+
+      - name: Comment on PR if drift detected
+        if: github.event_name == 'pull_request' && steps.compare.outputs.drift_detected == 'true'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          inline: |
+            await github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '## ⚠️ Branch protection drift detected\n\nThe live branch protection configuration on `main` differs from the committed `.github/branch-protection.json`.\n\nThe bypass actors (users, teams, apps) are now part of the comparison, ensuring that a merge-queue app holding a permanent bypass, or a required check quietly removed, is visible in review.\n\nSee the full drift report: `.github/drift-report.md`\n\nThis is a security configuration that should be tracked in review.'
+            })
+
+      - name: Post drift report as PR comment
+        if: github.event_name == 'pull_request' && steps.compare.outputs.drift_detected == 'true'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          inline: |
+            # Upload the drift report as a PR comment artifact
+            with open(".github/drift-report.md", "r") as f:
+                content = f.read()
+            await github.rest.repos.createOrUpdateFileContents({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              path: ".github/drift-report.md",
+              message: "chore: upload drift report from PR check",
+              content: b64encode(content.encode()).decode()
+            })
+
+      - name: Upload drift report as artifact
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: drift-report
+          path: .github/drift-report.md
+          retention-days: 30

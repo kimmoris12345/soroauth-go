@@ -358,7 +358,11 @@ section "9. dependency changes and known-malicious packages"
 dep="$(git diff "$BASE...$HEAD" -- go.mod '**/go.mod' '*package.json' '**/package.json' 2>/dev/null \
   | grep -E '^\+' | grep -vE '^\+\+\+' | grep -E '"[^"]+" *: *"|^\+[[:space:]]+[a-z0-9._-]+(\.[a-z]+)?/' | head -8 || true)"
 if [ -n "$dep" ]; then
-  warn "dependencies added or changed — confirm each is the real package, not a typosquat:"
+  # The message leads with a file so every finding carries a SARIF location:
+  # GitHub code scanning rejects a whole SARIF run when any one result has
+  # none ("locationFromSarifResult: expected at least one location").
+  depfile="$(git diff --name-only "$BASE...$HEAD" -- go.mod '**/go.mod' '*package.json' '**/package.json' 2>/dev/null | head -1)"
+  warn "${depfile:-go.mod}: dependencies added or changed — confirm each is the real package, not a typosquat:"
   printf '%s\n' "$dep" | while IFS= read -r l; do [ -n "$l" ] && detail "$(printf '%s' "$l" | cut -c1-110)"; done
 else
   ok "no dependency changes"
@@ -366,7 +370,8 @@ fi
 BAD='tailwindcss-style-animate|tailwind-mainanimation|tailwind-autoanimation|tailwind-animationbased|tailwindcss-typography-style|tailwindcss-style-modify|tailwindcss-animate-style'
 badhit="$(git diff "$BASE...$HEAD" -- '*package.json' '**/package.json' '*lock.json' '**/*lock.json' 2>/dev/null | grep -E '^\+' | grep -oE "$BAD" | head -2 || true)"
 if [ -n "$badhit" ]; then
-  block "known-malicious package introduced: $(printf '%s' "$badhit" | tr '\n' ' ')"
+  badfile="$(git diff --name-only "$BASE...$HEAD" -- '*package.json' '**/package.json' '*lock.json' '**/*lock.json' 2>/dev/null | head -1)"
+  block "${badfile:-package.json}: known-malicious package introduced: $(printf '%s' "$badhit" | tr '\n' ' ')"
 else
   ok "no known-malicious package names"
 fi
@@ -439,7 +444,8 @@ for f in $CHANGED; do
 done
 rm -f "$IOC"
 if [ -n "$iochit" ]; then
-  block "known campaign indicator present:"
+  iocfile="${iochit%%:*}"
+  block "${iocfile}: known campaign indicator present:"
   printf '%s' "$iochit" | while IFS= read -r l; do [ -n "$l" ] && detail "$(printf '%s' "$l" | cut -c1-130)"; done
 else
   ok "no known indicator strings"
@@ -464,9 +470,15 @@ for line in open(findings_tsv):
     loc={}
     if file:
         loc={"physicalLocation":{"artifactLocation":{"uri":file},"region":{"startLine":int(line_no) if line_no.isdigit() else 1}}}
-    result={"ruleId":rule,"level":level,"message":{"text":msg}}
-    if loc:
-        result["locations"]=[loc]
+    if not loc:
+        # GitHub code scanning rejects the entire run if any result has no
+        # location, so a finding whose message named no file is reported
+        # against the scanner itself and says so, rather than being dropped or
+        # silently failing the upload. The three call sites that used to land
+        # here now lead with a file; this is the backstop for the next one.
+        msg = msg + "  [no file location; reported against the scanner]"
+        loc = {"physicalLocation":{"artifactLocation":{"uri":"scripts/supply-chain-scan.sh"},"region":{"startLine":1}}}
+    result={"ruleId":rule,"level":level,"message":{"text":msg},"locations":[loc]}
     results.append(result)
 sarif={"version":"2.1.0","$schema":"https://json.schemastore.org/sarif-2.1.0.json","runs":[{"tool":{"driver":{"name":"soroauth-supply-chain-scan","informationUri":"https://github.com/soroauth/soroauth-go","rules":rules}},"results":results}]}
 json.dump(sarif, open(out,'w'), indent=2)

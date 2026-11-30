@@ -1,0 +1,133 @@
+name: Advisory Scanning
+
+on:
+  # Run on pull requests
+  pull_request:
+    branches: [main]
+  # Run on schedule weekly
+  schedule:
+    - cron: '0 4 * * 0'
+  # Run manually
+  workflow_dispatch:
+
+jobs:
+  advisory-scan:
+    name: Scan dependencies for vulnerabilities
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write
+
+    steps:
+      - name: Checkout repository (full history)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Install Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
+        with:
+          go-version-file: go.mod
+
+      - name: Install osv-scanner
+        run: |
+          set -euo pipefail
+          # google/osv-scanner, not oss-review-toolkit, and the release asset is
+          # a bare binary rather than a tarball, so there is nothing to extract.
+          OSV_SCANNER_VERSION=v2.7.1
+          ARCH=amd64
+          curl -sSLf "https://github.com/google/osv-scanner/releases/download/${OSV_SCANNER_VERSION}/osv-scanner_linux_${ARCH}" -o /tmp/osv-scanner
+          chmod +x /tmp/osv-scanner
+          sudo mv /tmp/osv-scanner /usr/local/bin/osv-scanner
+          osv-scanner --version
+
+      - name: Scan every lockfile in the repository
+        id: osv
+        env:
+          # setup-go exports GOTOOLCHAIN=local through GITHUB_ENV, which makes
+          # osv-scanner's call analysis fail on any module declaring a newer Go
+          # than the one setup-go installed. mutation/go.mod declares go 1.27.1
+          # against the installed 1.26.3, and the scan log showed:
+          #   Failed to run code analysis (govulncheck) on 'mutation/go.mod':
+          #     go.mod requires go >= 1.27.1 (running go 1.26.3; GOTOOLCHAIN=local)
+          # This has to be set on this step rather than on the setup-go step,
+          # because the value comes from GITHUB_ENV and only a later step's own
+          # env overrides it. Reachability information is the whole point of
+          # running the analysis; without it every advisory is reported as if
+          # the vulnerable code were called.
+          GOTOOLCHAIN: auto
+        run: |
+          set -uo pipefail
+          # GitHub runs a `run:` block as `bash -e <script>`, and `set -uo
+          # pipefail` does not clear that -e. Without this `set +e` the shell
+          # exits the moment osv-scanner returns non-zero, so every line of the
+          # exit-code classification below is unreachable: the step reports a
+          # bare "Process completed with exit code 1" and the report step never
+          # runs. Verified:
+          #
+          #   $ cat f.sh
+          #   set -uo pipefail
+          #   false
+          #   rc=$?
+          #   echo "reached rc-handling, rc=$rc"
+          #   exit 0
+          #   $ bash -e f.sh; echo "exit=$?"
+          #   exit=1
+          #   $ bash -e f-with-set-plus-e.sh; echo "exit=$?"
+          #   reached rc-handling, rc=1
+          #   exit=0
+          #
+          # This matters for more than tidiness: until it is fixed a scanner
+          # that cannot run at all is indistinguishable from a scanner that
+          # found vulnerabilities, which is the one thing the block below
+          # exists to tell apart.
+          set +e
+          # osv-scanner v2 takes `scan source`; v1's --targets flag no longer
+          # exists and the binary exits 127 printing usage, which is how this
+          # job failed before:
+          #   Incorrect Usage: flag provided but not defined: -targets
+          #
+          # -r walks the whole repository. That matters beyond the syntax fix:
+          # the previous per-ecosystem steps named only root-level lockfiles,
+          # so they never saw the nested go.mod, package-lock.json, Cargo.lock,
+          # pom.xml or requirements.txt files under adapters/, bindings/,
+          # examples/, integrations/, mutation/, server/ and testdata/ -- more
+          # than twenty lockfiles that went unscanned while the job reported
+          # success.
+          osv-scanner scan source -r . \
+            --format json \
+            --output-file /tmp/osv.json
+          rc=$?
+          echo "exit-code=$rc" >> "$GITHUB_OUTPUT"
+          # v2 exits 0 with no vulnerabilities and 1 when it finds some.
+          # Anything else is the scanner failing, which must not be reported
+          # as a clean scan or as a finding.
+          if [ "$rc" != "0" ] && [ "$rc" != "1" ]; then
+            echo "::error ::osv-scanner could not run (exit $rc). This is a scanner fault, not a finding."
+            exit "$rc"
+          fi
+          if [ ! -f /tmp/osv.json ]; then
+            echo "::error ::osv-scanner wrote no report. Refusing to report a clean scan."
+            exit 1
+          fi
+          exit 0
+
+      - name: Report findings and fail on issues
+        run: python3 .github/scripts/advisory_scan_report.py /tmp/osv.json
+
+      - name: Upload advisory scan results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: advisory-scan-results
+          path: /tmp/advisory-scan-results.json
+          retention-days: 30
+
+      # This runs for any earlier failure, so it must not claim a cause it has
+      # not established. The scan step already distinguishes a scanner fault
+      # from a finding and says which; this only points at that output.
+      - name: Explain the failure
+        if: failure()
+        run: |
+          echo "::error ::Advisory scanning failed. The scan step's own message says whether osv-scanner found vulnerabilities (exit 1) or could not run (any other exit)."
