@@ -269,9 +269,16 @@ func appendSummary(path, threshold string, findings, above, below []Finding) err
 	if err != nil {
 		return fmt.Errorf("opening the summary: %w", err)
 	}
-	defer file.Close()
 	if _, err := io.WriteString(file, b.String()); err != nil {
+		file.Close()
 		return fmt.Errorf("writing the summary: %w", err)
+	}
+	// Close is checked rather than deferred: this handle is writable, so a
+	// buffered write can only surface its failure here (a full disk being the
+	// usual way). Discarding that error reports a truncated scan summary as a
+	// complete one, which is the opposite of what this tool is for.
+	if err := file.Close(); err != nil {
+		return fmt.Errorf("closing the summary: %w", err)
 	}
 	return nil
 }

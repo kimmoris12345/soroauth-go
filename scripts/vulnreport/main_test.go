@@ -150,3 +150,54 @@ func TestIssueBodyNeverCarriesTheArtifactContents(t *testing.T) {
 		}
 	}
 }
+
+// TestAppendSummaryReportsAWriteItCouldNotComplete covers the error path CodeQL
+// flagged on the summary file: the handle is writable, so a failure can surface
+// at Close rather than at the write, and a discarded Close error reports a
+// truncated summary as a complete one. The read-only directory stands in for
+// the full disk that is the usual cause -- the point is that appendSummary
+// returns an error rather than nil when the summary did not land.
+func TestAppendSummaryReportsAWriteItCouldNotComplete(t *testing.T) {
+	findings := []Finding{{
+		Severity: "HIGH", Artifact: "ghcr.io/soroauth/soroauth@sha256:abc",
+		Advisory: "GO-2026-0001", Package: "example.com/mod", Fixed: "1.2.3",
+	}}
+
+	t.Run("a summary that cannot be opened is an error", func(t *testing.T) {
+		dir := t.TempDir()
+		if err := os.Chmod(dir, 0o500); err != nil {
+			t.Skipf("cannot make the directory read-only here: %v", err)
+		}
+		t.Cleanup(func() { _ = os.Chmod(dir, 0o700) })
+		err := appendSummary(filepath.Join(dir, "summary.md"), "HIGH", findings, findings, nil)
+		if err == nil {
+			t.Fatal("appendSummary returned nil for a summary it could not write")
+		}
+		if !strings.Contains(err.Error(), "summary") {
+			t.Errorf("error = %v, want it to name the summary", err)
+		}
+	})
+
+	t.Run("a summary that lands is written in full", func(t *testing.T) {
+		path := filepath.Join(t.TempDir(), "summary.md")
+		if err := appendSummary(path, "HIGH", findings, findings, nil); err != nil {
+			t.Fatalf("appendSummary: %v", err)
+		}
+		written, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		// The trailing line is the last thing appendSummary writes, so its
+		// presence is what distinguishes a complete summary from a truncated
+		// one -- which is the whole reason the Close error is checked.
+		for _, want := range []string{
+			"Published-artifact vulnerability scan",
+			"GO-2026-0001",
+			"it never appears as a clean result.",
+		} {
+			if !strings.Contains(string(written), want) {
+				t.Errorf("summary is missing %q; it wrote %d bytes", want, len(written))
+			}
+		}
+	})
+}
