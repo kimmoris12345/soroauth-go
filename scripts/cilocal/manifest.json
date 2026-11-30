@@ -112,6 +112,12 @@
           "command": "git fetch -q origin main && ./scripts/supply-chain-scan.sh \"$(git merge-base origin/main HEAD)\" \"$(git rev-parse HEAD)\"",
           "why": "CI diffs the pull request's base against GITHUB_SHA; locally the base is the merge base with origin/main and the head is HEAD"
         },
+        "upload SARIF to code scanning": {
+          "bookkeeping": "uploads the scan report to GitHub code scanning; the scan itself runs locally through the command above"
+        },
+        "report SARIF upload failure": {
+          "bookkeeping": "writes a job summary when the SARIF upload fails; uploads only exist on GitHub runners"
+        },
         "explain a failure in the job summary": {
           "bookkeeping": "writes a job summary when the scan above fails"
         }

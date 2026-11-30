@@ -8,6 +8,9 @@ this project adheres to
 
 ## [Unreleased]
 
+- Classify the workflows and supply-chain SARIF steps added by the latest main
+  merge for the CI runtime budget and `make ci-local`, and make the action's
+  `verify.sh` portable to Bash 3.2 so its local tests pass. (#632, #635)
 - Fix #668, #666, #665, #667: test: assert every golden vector declares the
   current schema version, add binding failure template, mutation target, and
   CODEOWNERS entries

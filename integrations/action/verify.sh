@@ -27,7 +27,8 @@ network="${SOROAUTH_INPUT_NETWORK:?the network input is required}"
 expected_arm="${SOROAUTH_INPUT_EXPECTED_ARM:-}"
 allow_unsigned="${SOROAUTH_INPUT_ALLOW_UNSIGNED:-false}"
 
-case "${allow_unsigned,,}" in
+allow_lower="$(printf '%s' "$allow_unsigned" | tr '[:upper:]' '[:lower:]')"
+case "$allow_lower" in
   1 | true | yes) allow_bool=true ;;
   *) allow_bool=false ;;
 esac
@@ -39,7 +40,7 @@ esac
 # entry while still accepting a cannot_check custom-account signature that the
 # action cannot decide offline.
 fail_on="${SOROAUTH_INPUT_FAIL_ON:-any}"
-fail_on="${fail_on,,}"
+fail_on="$(printf '%s' "$fail_on" | tr '[:upper:]' '[:lower:]')"
 fail_on="${fail_on// /}"
 fail_on="${fail_on//cannot-check/cannot_check}"
 if [[ -z "$fail_on" ]]; then
