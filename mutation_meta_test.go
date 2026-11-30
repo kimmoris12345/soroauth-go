@@ -113,6 +113,9 @@ func TestEveryExportedEntryFunctionPreservesInput(t *testing.T) {
 		"Equal": func(entry xdr.SorobanAuthorizationEntry) {
 			_ = Equal(entry, entry)
 		},
+		"CheckProtocolCompatibility": func(entry xdr.SorobanAuthorizationEntry) {
+			_, _ = CheckProtocolCompatibility(entry, 23)
+		},
 		"IsFullySigned": func(entry xdr.SorobanAuthorizationEntry) {
 			_, _ = IsFullySigned(entry)
 		},
