@@ -44,6 +44,7 @@ navigation.
 | [SBOM](SBOM.md)                                                   | How the released SBOMs are generated and signed, and how to verify one.                                            |
 | [incident_runbook](incident_runbook.md)                           | How to triage a signing or verification incident, and which error points at which cause.                           |
 | [key_compromise](key_compromise.md)                               | What to do when a signing key is suspected compromised, including rotation and re-signing steps.                   |
+| [air-gapped-signing](air-gapped-signing.md)                       | How to sign on a machine with no network, and how to check the payload binding on receipt.                         |
 
 ## Reference
 

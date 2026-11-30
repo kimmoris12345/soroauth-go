@@ -73,6 +73,7 @@ jobs:
             platform: darwin-arm64
             library: libsoroauth.dylib
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
@@ -117,6 +118,10 @@ jobs:
           name: node-prebuild-${{ matrix.platform }}
           path: bindings/node/prebuilds/
           if-no-files-found: error
+          # Issue #639: a pull-request artifact is built from untrusted
+          # fork code, so it is kept for the shortest useful window; a main
+          # build is kept long enough to bisect a regression against.
+          retention-days: ${{ github.event_name == 'pull_request' && 7 || 30 }}
 
   source-fallback:
     name: node binding source-build fallback
@@ -168,6 +173,7 @@ jobs:
     name: packed tarball installs with no go toolchain
     needs: node
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     # A container with no Go toolchain, because that is the install this change
     # exists to make work. Hiding Go on a hosted runner would prove the same
     # thing less directly.

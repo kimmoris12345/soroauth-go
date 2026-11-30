@@ -19,6 +19,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"os/exec"
 
 	"github.com/soroauth/soroauth-go"
 	"github.com/stellar/go-stellar-sdk/clients/rpcclient"
@@ -133,6 +134,12 @@ func run(args []string, stdout, stderr io.Writer, getenv func(string) string) er
 // The subcommands that read stdin — payload, sign, delegates, inspect, verify
 // and diff — are dispatched with it; the remaining subcommands are dispatched
 // exactly as run would dispatch them.
+//
+// Plugins (#638): a command that is not a built-in may be served by an
+// executable named "soroauth-<command>" found on PATH, run with the remaining
+// arguments. Every built-in is dispatched first, so a plugin can never shadow
+// one, and the plugin receives the sanitized environment sanitizeHelperEnv
+// builds rather than this process's environment, so no secret reaches it.
 func runWithStdin(args []string, stdout, stderr io.Writer, getenv func(string) string, stdin io.Reader) error {
 	if len(args) == 0 {
 		fmt.Fprint(stderr, usage)
@@ -162,10 +169,33 @@ func runWithStdin(args []string, stdout, stderr io.Writer, getenv func(string) s
 	case "help", "-h", "--help":
 		fmt.Fprint(stdout, usage)
 		return nil
-	default:
-		fmt.Fprint(stderr, usage)
-		return newErrorf(ExitUsageError, "unknown command %q", args[0])
 	}
+
+	// Plugin discovery (#638): an unknown command may be served by an
+	// executable named "soroauth-<command>" on PATH.
+	//
+	// This runs after every built-in has been dispatched, including the
+	// cliSubcommands table above and the help and version names handled just
+	// above, so no plugin can shadow a built-in. That ordering is the whole
+	// guard: a tool that signs transactions must never let a file dropped on
+	// PATH stand in for "sign", or for "help" while a reader is checking what
+	// "sign" does.
+	//
+	// The plugin is given the same sanitized environment as an external
+	// signer helper, not this process's environment. A plugin is an arbitrary
+	// executable found by name on PATH, so handing it the full environment
+	// would hand it whatever variable --secret-env names.
+	if pluginPath, err := exec.LookPath("soroauth-" + args[0]); err == nil {
+		cmd := exec.Command(pluginPath, args[1:]...)
+		cmd.Stdout = stdout
+		cmd.Stderr = stderr
+		cmd.Stdin = stdin
+		cmd.Env = sanitizeHelperEnv(getenv)
+		return cmd.Run()
+	}
+
+	fmt.Fprint(stderr, usage)
+	return newErrorf(ExitUsageError, "unknown command %q", args[0])
 }
 
 // hasHelpFlag reports whether the command was asked for help, in which case

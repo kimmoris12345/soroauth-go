@@ -414,6 +414,7 @@ jobs:
         with:
           name: soroauth-formula
           path: soroauth.rb
+          retention-days: 30
       # The flake reads its default version from this file when not fetched at
       # a tag, so a main install reports the newest release rather than a stale
       # value. Rewrite it from the tag.

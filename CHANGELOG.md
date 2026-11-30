@@ -29,6 +29,8 @@ this project adheres to
 
 ### Added
 
+- Add `timeout-minutes` bounds to CI workflow jobs and enforce workflow timeouts
+  in `scripts/cilocal` tests. (#663, PR #706)
 - Extend the golden vector set to 30 cases, covering all four credential arms
   across the contract-fn, create-contract and create-contract-v2 invocation
   types, plus boundary cases (empty argument lists, expiration 1 and the
@@ -43,6 +45,21 @@ this project adheres to
   an account that authenticates purely through its delegates but does not
   require one, and a top-level address that is also a delegate is signed by the
   same `AuthorizeEntry` call. (#620)
+- Serve an unknown `soroauth` subcommand from an executable named
+  `soroauth-<command>` on `PATH`, run with the remaining arguments. Every
+  built-in is dispatched first, including `help` and the version flags, so no
+  file placed on `PATH` can shadow one. The plugin is given the sanitized
+  environment `sanitizeHelperEnv` builds for an external signer helper rather
+  than this process's environment, so the variable `--secret-env` names never
+  reaches it. (#638)
+- Set artifact retention explicitly, 7 days for a pull-request build and 30 for
+  a `main` build. A pull-request artifact is built from untrusted fork code, so
+  it is kept for the shortest useful window, while a `main` artifact is kept
+  long enough to bisect a regression against. (#639)
+- Document the air-gapped signing procedure in `docs/air-gapped-signing.md`: the
+  threat model, the offline and online steps, how to record and re-check the
+  payload binding on receipt, and what the air gap does not protect against.
+  (#646)
 - Record every verification and risk decision the verification service makes as
   a structured audit record, so an operator can reconstruct what was decided and
   why. No entry, signature or secret is written to the record. (#553)

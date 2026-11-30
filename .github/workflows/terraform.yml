@@ -19,6 +19,7 @@ jobs:
   validate:
     name: validate and format-check
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: terraform/aws

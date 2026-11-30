@@ -34,6 +34,7 @@ credential arms: legacy `SOROBAN_CREDENTIALS_ADDRESS`, CAP-71
 - [CAP-85 / Protocol 28](#cap-85--protocol-28)
 - [Differences from the JS SDK](#differences-from-the-js-sdk)
 - [Remote signing over HTTP](#remote-signing-over-http)
+- [Air-gapped signing procedure](docs/air-gapped-signing.md)
 - [Browser and WebAssembly](#browser-and-webassembly)
 - [Proven on testnet](#proven-on-testnet)
 - [FAQ](#faq)
