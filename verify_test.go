@@ -145,12 +145,23 @@ func TestVerifyEntryGoldenVectors(t *testing.T) {
 				}
 			}
 
-			// A delegates vector's top-level node is Void (CAP-71-01), so it
-			// must never read as verified.
+			// CAP-71-01 permits a Void top-level signature for an account that
+			// authenticates purely through its delegates, but it does not
+			// require one: WithDelegates takes the account's own signature as
+			// topSignature, and a top-level address that is also a delegate is
+			// signed by the same AuthorizeEntry call. So the expectation is
+			// read off the entry rather than assumed: a Void or placeholder
+			// top-level signature must read as unsigned, and a real one must
+			// not read as unsigned.
 			if entry.Credentials.Type == xdr.SorobanCredentialsTypeSorobanCredentialsAddressWithDelegates {
-				if report.Nodes[0].Verdict != VerdictUnsigned {
-					t.Errorf("delegates vector top-level node verdict %q, want %q (its signature is Void)",
+				topVoid := !isSigned(signed.Credentials.MustAddressWithDelegates().AddressCredentials.Signature)
+				switch {
+				case topVoid && report.Nodes[0].Verdict != VerdictUnsigned:
+					t.Errorf("delegates vector top-level node verdict %q, want %q (its signature is a Void placeholder)",
 						report.Nodes[0].Verdict, VerdictUnsigned)
+				case !topVoid && report.Nodes[0].Verdict == VerdictUnsigned:
+					t.Errorf("delegates vector top-level node verdict %q, but its signature is not a placeholder",
+						report.Nodes[0].Verdict)
 				}
 				if len(report.Nodes) < 2 {
 					t.Fatalf("delegates vector reported %d nodes, want at least a top-level and a delegate", len(report.Nodes))

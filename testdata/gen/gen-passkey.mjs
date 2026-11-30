@@ -74,8 +74,8 @@ const OUT_DIR = join(HERE, "..", "vectors", "passkey");
 // is not evidence about this one, so the generator refuses to run rather than
 // quietly recording something else.
 const REQUIRED_LIBRARY = "smart-account-kit";
-const REQUIRED_LIBRARY_VERSION = "0.8.0";
-const REQUIRED_XDR_SDK_VERSION = "16.3.0";
+const REQUIRED_LIBRARY_VERSION = "0.10.0";
+const REQUIRED_XDR_SDK_VERSION = "16.4.1";
 
 // SCHEMA_VERSION is stamped into every vector and asserted by
 // passkey_golden_test.go, so the two move together or the drift check fails.

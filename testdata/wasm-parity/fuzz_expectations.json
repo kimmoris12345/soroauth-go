@@ -20,6 +20,36 @@
       "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAAAAAABNGtkPHfWh6JUXRpIt4YVGsrl/6oOta9g9cbzo/AfqtEAAAAIdHJhbnNmZXIAAAANAAAAAQAAAAAAAAABAAAAAwAAAAcAAAAE////+QAAAAX//////////wAAAAb/3////////wAAAA8AAAAIdHJhbnNmZXIAAAAOAAAAEWEgc3RyaW5nIGFyZ3VtZW50AAAAAAAADQAAAAhzb3JvYXV0aAAAABIAAAAAAAAAAM+owVWdfG3QGfPaP89SrbALWSxFXwXQL9afsWzNAynkAAAAEgAAAAGJhO199G+OTGGl02iRS6sJ0rta6EDeYJGuIY/X8UDhsgAAABAAAAABAAAAAgAAAAMAAAABAAAAAwAAAAIAAAARAAAAAQAAAAEAAAAPAAAABmFtb3VudAAAAAAACv//////////AAAAAAAAACoAAAAA",
       "payload_hex": "234c80770a3dcf2f628a1f0aabac82f180f0ec510461c419574307c255caea00"
     },
+    "FuzzDecodeAuthorizationEntry/delegates_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAAAAAABNGtkPHfWh6JUXRpIt4YVGsrl/6oOta9g9cbzo/AfqtEAAAAIdHJhbnNmZXIAAAANAAAAAQAAAAAAAAABAAAAAwAAAAcAAAAE////+QAAAAX//////////wAAAAb/3////////wAAAA8AAAAIdHJhbnNmZXIAAAAOAAAAEWEgc3RyaW5nIGFyZ3VtZW50AAAAAAAADQAAAAhzb3JvYXV0aAAAABIAAAAAAAAAAM+owVWdfG3QGfPaP89SrbALWSxFXwXQL9afsWzNAynkAAAAEgAAAAGJhO199G+OTGGl02iRS6sJ0rta6EDeYJGuIY/X8UDhsgAAABAAAAABAAAAAgAAAAMAAAABAAAAAwAAAAIAAAARAAAAAQAAAAEAAAAPAAAABmFtb3VudAAAAAAACv//////////AAAAAAAAACoAAAAA",
+      "payload_hex": "234c80770a3dcf2f628a1f0aabac82f180f0ec510461c419574307c255caea00"
+    },
+    "FuzzDecodeAuthorizationEntry/delegates_create_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAEAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/yla+gJ0aKcAJc8BX14wX5ZFCAdFUulvRQqgHs/OXdO+6AAAAAC7YjTWHM5NmGIvukUldMVZb23t8CkRvR1zYATfTLT2+AAAAAA==",
+      "payload_hex": "e1a18c3b42d13794e69d0b3492974c0acd04ec9fc2ef273956f1bcac4ebedcb6"
+    },
+    "FuzzDecodeAuthorizationEntry/delegates_create_contract_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAEAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/yla+gJ0aKcAJc8BX14wX5ZFCAdFUulvRQqgHs/OXdO+6AAAAAC7YjTWHM5NmGIvukUldMVZb23t8CkRvR1zYATfTLT2+AAAAAA==",
+      "payload_hex": "e1a18c3b42d13794e69d0b3492974c0acd04ec9fc2ef273956f1bcac4ebedcb6"
+    },
+    "FuzzDecodeAuthorizationEntry/delegates_create_contract_v2_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAIAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ynIE9VZ4/NyR9yljz60wMwq+a8650wcyyOkAR4dX84LmAAAAAGdb3QuIU8jpIh3UwCEAWzCi63k1gASHWxujTM6/DR7DAAAAAAAAAAA=",
+      "payload_hex": "ffcc5babbfca025b8d4de46ae8dae0e1951702ad6331446d639c4b9d5f043aab"
+    },
+    "FuzzDecodeAuthorizationEntry/delegates_create_contract_v2_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAIAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ynIE9VZ4/NyR9yljz60wMwq+a8650wcyyOkAR4dX84LmAAAAAGdb3QuIU8jpIh3UwCEAWzCi63k1gASHWxujTM6/DR7DAAAAAAAAAAA=",
+      "payload_hex": "ffcc5babbfca025b8d4de46ae8dae0e1951702ad6331446d639c4b9d5f043aab"
+    },
     "FuzzDecodeAuthorizationEntry/delegates_from_legacy_0": {
       "operation": "preimage",
       "status": "ok",
@@ -68,6 +98,24 @@
       "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAAAAAABNGtkPHfWh6JUXRpIt4YVGsrl/6oOta9g9cbzo/AfqtEAAAAIdHJhbnNmZXIAAAANAAAAAQAAAAAAAAABAAAAAwAAAAcAAAAE////+QAAAAX//////////wAAAAb/3////////wAAAA8AAAAIdHJhbnNmZXIAAAAOAAAAEWEgc3RyaW5nIGFyZ3VtZW50AAAAAAAADQAAAAhzb3JvYXV0aAAAABIAAAAAAAAAAM+owVWdfG3QGfPaP89SrbALWSxFXwXQL9afsWzNAynkAAAAEgAAAAGJhO199G+OTGGl02iRS6sJ0rta6EDeYJGuIY/X8UDhsgAAABAAAAABAAAAAgAAAAMAAAABAAAAAwAAAAIAAAARAAAAAQAAAAEAAAAPAAAABmFtb3VudAAAAAAACv//////////AAAAAAAAACoAAAAA",
       "payload_hex": "234c80770a3dcf2f628a1f0aabac82f180f0ec510461c419574307c255caea00"
     },
+    "FuzzDecodeAuthorizationEntry/legacy_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACc7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAE0a2Q8d9aHolRdGki3hhUayuX/qg61r2D1xvOj8B+q0QAAAAh0cmFuc2ZlcgAAAA0AAAABAAAAAAAAAAEAAAADAAAABwAAAAT////5AAAABf//////////AAAABv/f////////AAAADwAAAAh0cmFuc2ZlcgAAAA4AAAARYSBzdHJpbmcgYXJndW1lbnQAAAAAAAANAAAACHNvcm9hdXRoAAAAEgAAAAAAAAAAz6jBVZ18bdAZ89o/z1KtsAtZLEVfBdAv1p+xbM0DKeQAAAASAAAAAYmE7X30b45MYaXTaJFLqwnSu1roQN5gka4hj9fxQOGyAAAAEAAAAAEAAAACAAAAAwAAAAEAAAADAAAAAgAAABEAAAABAAAAAQAAAA8AAAAGYW1vdW50AAAAAAAK//////////8AAAAAAAAAKgAAAAA=",
+      "payload_hex": "5dd421bd7c8454d1e152e4418b3c879cf4b7b5ba6442329c6b549a692937f8e8"
+    },
+    "FuzzDecodeAuthorizationEntry/legacy_create_contract_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACc7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAQAAAAAAAAAAAAAAALe22Ckt4SgwewMPMpCz35B+5CbXF9jlkDKdqTwzqH/KVr6AnRopwAlzwFfXjBflkUIB0VS6W9FCqAez85d077oAAAAALtiNNYczk2YYi+6RSV0xVlvbe3wKRG9HXNgBN9MtPb4AAAAA",
+      "payload_hex": "314759bbcc5d27c60a2f019a05aa9dacaa9208a4436691e5942ce7f99ea3b9f9"
+    },
+    "FuzzDecodeAuthorizationEntry/legacy_create_contract_v2_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACc7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAgAAAAAAAAAAAAAAALe22Ckt4SgwewMPMpCz35B+5CbXF9jlkDKdqTwzqH/KcgT1Vnj83JH3KWPPrTAzCr5rzrnTBzLI6QBHh1fzguYAAAAAZ1vdC4hTyOkiHdTAIQBbMKLreTWABIdbG6NMzr8NHsMAAAAAAAAAAA==",
+      "payload_hex": "3c24684211df876647a84e6af92c8457008c54e84c17a203c56c595c25393aae"
+    },
     "FuzzDecodeAuthorizationEntry/legacy_negative_nonce_0": {
       "operation": "preimage",
       "status": "ok",
@@ -85,6 +133,18 @@
       "status": "ok",
       "preimage_xdr": "AAAACc7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAE0a2Q8d9aHolRdGki3hhUayuX/qg61r2D1xvOj8B+q0QAAAAh0cmFuc2ZlcgAAAA0AAAABAAAAAAAAAAEAAAADAAAABwAAAAT////5AAAABf//////////AAAABv/f////////AAAADwAAAAh0cmFuc2ZlcgAAAA4AAAARYSBzdHJpbmcgYXJndW1lbnQAAAAAAAANAAAACHNvcm9hdXRoAAAAEgAAAAAAAAAAz6jBVZ18bdAZ89o/z1KtsAtZLEVfBdAv1p+xbM0DKeQAAAASAAAAAYmE7X30b45MYaXTaJFLqwnSu1roQN5gka4hj9fxQOGyAAAAEAAAAAEAAAACAAAAAwAAAAEAAAADAAAAAgAAABEAAAABAAAAAQAAAA8AAAAGYW1vdW50AAAAAAAK//////////8AAAAAAAAAKgAAAAA=",
       "payload_hex": "5dd421bd7c8454d1e152e4418b3c879cf4b7b5ba6442329c6b549a692937f8e8"
+    },
+    "FuzzDecodeAuthorizationEntry/sa_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "reject"
+    },
+    "FuzzDecodeAuthorizationEntry/sa_create_contract_testnet_0": {
+      "operation": "preimage",
+      "status": "reject"
+    },
+    "FuzzDecodeAuthorizationEntry/sa_create_contract_v2_testnet_0": {
+      "operation": "preimage",
+      "status": "reject"
     },
     "FuzzDecodeAuthorizationEntry/source_account_public_0": {
       "operation": "preimage",
@@ -116,11 +176,29 @@
       "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAVtW+BhIKyqLBNpwogMsxGuCYtEuLkbVKy3d3fDURbwRAAAAAAAAAAE0a2Q8d9aHolRdGki3hhUayuX/qg61r2D1xvOj8B+q0QAAAAh0cmFuc2ZlcgAAAA0AAAABAAAAAAAAAAEAAAADAAAABwAAAAT////5AAAABf//////////AAAABv/f////////AAAADwAAAAh0cmFuc2ZlcgAAAA4AAAARYSBzdHJpbmcgYXJndW1lbnQAAAAAAAANAAAACHNvcm9hdXRoAAAAEgAAAAAAAAAAz6jBVZ18bdAZ89o/z1KtsAtZLEVfBdAv1p+xbM0DKeQAAAASAAAAAYmE7X30b45MYaXTaJFLqwnSu1roQN5gka4hj9fxQOGyAAAAEAAAAAEAAAACAAAAAwAAAAEAAAADAAAAAgAAABEAAAABAAAAAQAAAA8AAAAGYW1vdW50AAAAAAAK//////////8AAAAAAAAAKgAAAAA=",
       "payload_hex": "d176f5dfe4f9f11aa3aba28a55c69a5421e0afe437bda550d9dfc26f8dc3ee28"
     },
+    "FuzzDecodeAuthorizationEntry/v2_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAAAAAABNGtkPHfWh6JUXRpIt4YVGsrl/6oOta9g9cbzo/AfqtEAAAAIdHJhbnNmZXIAAAANAAAAAQAAAAAAAAABAAAAAwAAAAcAAAAE////+QAAAAX//////////wAAAAb/3////////wAAAA8AAAAIdHJhbnNmZXIAAAAOAAAAEWEgc3RyaW5nIGFyZ3VtZW50AAAAAAAADQAAAAhzb3JvYXV0aAAAABIAAAAAAAAAAM+owVWdfG3QGfPaP89SrbALWSxFXwXQL9afsWzNAynkAAAAEgAAAAGJhO199G+OTGGl02iRS6sJ0rta6EDeYJGuIY/X8UDhsgAAABAAAAABAAAAAgAAAAMAAAABAAAAAwAAAAIAAAARAAAAAQAAAAEAAAAPAAAABmFtb3VudAAAAAAACv//////////AAAAAAAAACoAAAAA",
+      "payload_hex": "234c80770a3dcf2f628a1f0aabac82f180f0ec510461c419574307c255caea00"
+    },
     "FuzzDecodeAuthorizationEntry/v2_create_contract_0": {
       "operation": "preimage",
       "status": "ok",
       "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyf/////////8AEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAEAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/yla+gJ0aKcAJc8BX14wX5ZFCAdFUulvRQqgHs/OXdO+6AAAAAC7YjTWHM5NmGIvukUldMVZb23t8CkRvR1zYATfTLT2+AAAAAA==",
       "payload_hex": "40d0361302a0722d33037d9d388f68e9930be349a01634bea2ad85d5c241d1e6"
+    },
+    "FuzzDecodeAuthorizationEntry/v2_create_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAEAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/yla+gJ0aKcAJc8BX14wX5ZFCAdFUulvRQqgHs/OXdO+6AAAAAC7YjTWHM5NmGIvukUldMVZb23t8CkRvR1zYATfTLT2+AAAAAA==",
+      "payload_hex": "e1a18c3b42d13794e69d0b3492974c0acd04ec9fc2ef273956f1bcac4ebedcb6"
+    },
+    "FuzzDecodeAuthorizationEntry/v2_create_contract_v2_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAIAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ynIE9VZ4/NyR9yljz60wMwq+a8650wcyyOkAR4dX84LmAAAAAGdb3QuIU8jpIh3UwCEAWzCi63k1gASHWxujTM6/DR7DAAAAAAAAAAA=",
+      "payload_hex": "ffcc5babbfca025b8d4de46ae8dae0e1951702ad6331446d639c4b9d5f043aab"
     },
     "FuzzDecodeAuthorizationEntry/v2_empty_args_0": {
       "operation": "preimage",
@@ -170,6 +248,36 @@
       "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAAAAAABNGtkPHfWh6JUXRpIt4YVGsrl/6oOta9g9cbzo/AfqtEAAAAIdHJhbnNmZXIAAAANAAAAAQAAAAAAAAABAAAAAwAAAAcAAAAE////+QAAAAX//////////wAAAAb/3////////wAAAA8AAAAIdHJhbnNmZXIAAAAOAAAAEWEgc3RyaW5nIGFyZ3VtZW50AAAAAAAADQAAAAhzb3JvYXV0aAAAABIAAAAAAAAAAM+owVWdfG3QGfPaP89SrbALWSxFXwXQL9afsWzNAynkAAAAEgAAAAGJhO199G+OTGGl02iRS6sJ0rta6EDeYJGuIY/X8UDhsgAAABAAAAABAAAAAgAAAAMAAAABAAAAAwAAAAIAAAARAAAAAQAAAAEAAAAPAAAABmFtb3VudAAAAAAACv//////////AAAAAAAAACoAAAAA",
       "payload_hex": "234c80770a3dcf2f628a1f0aabac82f180f0ec510461c419574307c255caea00"
     },
+    "FuzzInspect/delegates_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAAAAAABNGtkPHfWh6JUXRpIt4YVGsrl/6oOta9g9cbzo/AfqtEAAAAIdHJhbnNmZXIAAAANAAAAAQAAAAAAAAABAAAAAwAAAAcAAAAE////+QAAAAX//////////wAAAAb/3////////wAAAA8AAAAIdHJhbnNmZXIAAAAOAAAAEWEgc3RyaW5nIGFyZ3VtZW50AAAAAAAADQAAAAhzb3JvYXV0aAAAABIAAAAAAAAAAM+owVWdfG3QGfPaP89SrbALWSxFXwXQL9afsWzNAynkAAAAEgAAAAGJhO199G+OTGGl02iRS6sJ0rta6EDeYJGuIY/X8UDhsgAAABAAAAABAAAAAgAAAAMAAAABAAAAAwAAAAIAAAARAAAAAQAAAAEAAAAPAAAABmFtb3VudAAAAAAACv//////////AAAAAAAAACoAAAAA",
+      "payload_hex": "234c80770a3dcf2f628a1f0aabac82f180f0ec510461c419574307c255caea00"
+    },
+    "FuzzInspect/delegates_create_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAEAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/yla+gJ0aKcAJc8BX14wX5ZFCAdFUulvRQqgHs/OXdO+6AAAAAC7YjTWHM5NmGIvukUldMVZb23t8CkRvR1zYATfTLT2+AAAAAA==",
+      "payload_hex": "e1a18c3b42d13794e69d0b3492974c0acd04ec9fc2ef273956f1bcac4ebedcb6"
+    },
+    "FuzzInspect/delegates_create_contract_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAEAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/yla+gJ0aKcAJc8BX14wX5ZFCAdFUulvRQqgHs/OXdO+6AAAAAC7YjTWHM5NmGIvukUldMVZb23t8CkRvR1zYATfTLT2+AAAAAA==",
+      "payload_hex": "e1a18c3b42d13794e69d0b3492974c0acd04ec9fc2ef273956f1bcac4ebedcb6"
+    },
+    "FuzzInspect/delegates_create_contract_v2_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAIAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ynIE9VZ4/NyR9yljz60wMwq+a8650wcyyOkAR4dX84LmAAAAAGdb3QuIU8jpIh3UwCEAWzCi63k1gASHWxujTM6/DR7DAAAAAAAAAAA=",
+      "payload_hex": "ffcc5babbfca025b8d4de46ae8dae0e1951702ad6331446d639c4b9d5f043aab"
+    },
+    "FuzzInspect/delegates_create_contract_v2_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAIAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ynIE9VZ4/NyR9yljz60wMwq+a8650wcyyOkAR4dX84LmAAAAAGdb3QuIU8jpIh3UwCEAWzCi63k1gASHWxujTM6/DR7DAAAAAAAAAAA=",
+      "payload_hex": "ffcc5babbfca025b8d4de46ae8dae0e1951702ad6331446d639c4b9d5f043aab"
+    },
     "FuzzInspect/delegates_from_legacy_0": {
       "operation": "preimage",
       "status": "ok",
@@ -218,6 +326,24 @@
       "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAAAAAABNGtkPHfWh6JUXRpIt4YVGsrl/6oOta9g9cbzo/AfqtEAAAAIdHJhbnNmZXIAAAANAAAAAQAAAAAAAAABAAAAAwAAAAcAAAAE////+QAAAAX//////////wAAAAb/3////////wAAAA8AAAAIdHJhbnNmZXIAAAAOAAAAEWEgc3RyaW5nIGFyZ3VtZW50AAAAAAAADQAAAAhzb3JvYXV0aAAAABIAAAAAAAAAAM+owVWdfG3QGfPaP89SrbALWSxFXwXQL9afsWzNAynkAAAAEgAAAAGJhO199G+OTGGl02iRS6sJ0rta6EDeYJGuIY/X8UDhsgAAABAAAAABAAAAAgAAAAMAAAABAAAAAwAAAAIAAAARAAAAAQAAAAEAAAAPAAAABmFtb3VudAAAAAAACv//////////AAAAAAAAACoAAAAA",
       "payload_hex": "234c80770a3dcf2f628a1f0aabac82f180f0ec510461c419574307c255caea00"
     },
+    "FuzzInspect/legacy_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACc7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAE0a2Q8d9aHolRdGki3hhUayuX/qg61r2D1xvOj8B+q0QAAAAh0cmFuc2ZlcgAAAA0AAAABAAAAAAAAAAEAAAADAAAABwAAAAT////5AAAABf//////////AAAABv/f////////AAAADwAAAAh0cmFuc2ZlcgAAAA4AAAARYSBzdHJpbmcgYXJndW1lbnQAAAAAAAANAAAACHNvcm9hdXRoAAAAEgAAAAAAAAAAz6jBVZ18bdAZ89o/z1KtsAtZLEVfBdAv1p+xbM0DKeQAAAASAAAAAYmE7X30b45MYaXTaJFLqwnSu1roQN5gka4hj9fxQOGyAAAAEAAAAAEAAAACAAAAAwAAAAEAAAADAAAAAgAAABEAAAABAAAAAQAAAA8AAAAGYW1vdW50AAAAAAAK//////////8AAAAAAAAAKgAAAAA=",
+      "payload_hex": "5dd421bd7c8454d1e152e4418b3c879cf4b7b5ba6442329c6b549a692937f8e8"
+    },
+    "FuzzInspect/legacy_create_contract_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACc7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAQAAAAAAAAAAAAAAALe22Ckt4SgwewMPMpCz35B+5CbXF9jlkDKdqTwzqH/KVr6AnRopwAlzwFfXjBflkUIB0VS6W9FCqAez85d077oAAAAALtiNNYczk2YYi+6RSV0xVlvbe3wKRG9HXNgBN9MtPb4AAAAA",
+      "payload_hex": "314759bbcc5d27c60a2f019a05aa9dacaa9208a4436691e5942ce7f99ea3b9f9"
+    },
+    "FuzzInspect/legacy_create_contract_v2_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACc7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAgAAAAAAAAAAAAAAALe22Ckt4SgwewMPMpCz35B+5CbXF9jlkDKdqTwzqH/KcgT1Vnj83JH3KWPPrTAzCr5rzrnTBzLI6QBHh1fzguYAAAAAZ1vdC4hTyOkiHdTAIQBbMKLreTWABIdbG6NMzr8NHsMAAAAAAAAAAA==",
+      "payload_hex": "3c24684211df876647a84e6af92c8457008c54e84c17a203c56c595c25393aae"
+    },
     "FuzzInspect/legacy_negative_nonce_0": {
       "operation": "preimage",
       "status": "ok",
@@ -235,6 +361,18 @@
       "status": "ok",
       "preimage_xdr": "AAAACc7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAE0a2Q8d9aHolRdGki3hhUayuX/qg61r2D1xvOj8B+q0QAAAAh0cmFuc2ZlcgAAAA0AAAABAAAAAAAAAAEAAAADAAAABwAAAAT////5AAAABf//////////AAAABv/f////////AAAADwAAAAh0cmFuc2ZlcgAAAA4AAAARYSBzdHJpbmcgYXJndW1lbnQAAAAAAAANAAAACHNvcm9hdXRoAAAAEgAAAAAAAAAAz6jBVZ18bdAZ89o/z1KtsAtZLEVfBdAv1p+xbM0DKeQAAAASAAAAAYmE7X30b45MYaXTaJFLqwnSu1roQN5gka4hj9fxQOGyAAAAEAAAAAEAAAACAAAAAwAAAAEAAAADAAAAAgAAABEAAAABAAAAAQAAAA8AAAAGYW1vdW50AAAAAAAK//////////8AAAAAAAAAKgAAAAA=",
       "payload_hex": "5dd421bd7c8454d1e152e4418b3c879cf4b7b5ba6442329c6b549a692937f8e8"
+    },
+    "FuzzInspect/sa_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "reject"
+    },
+    "FuzzInspect/sa_create_contract_testnet_0": {
+      "operation": "preimage",
+      "status": "reject"
+    },
+    "FuzzInspect/sa_create_contract_v2_testnet_0": {
+      "operation": "preimage",
+      "status": "reject"
     },
     "FuzzInspect/source_account_public_0": {
       "operation": "preimage",
@@ -262,11 +400,29 @@
       "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAVtW+BhIKyqLBNpwogMsxGuCYtEuLkbVKy3d3fDURbwRAAAAAAAAAAE0a2Q8d9aHolRdGki3hhUayuX/qg61r2D1xvOj8B+q0QAAAAh0cmFuc2ZlcgAAAA0AAAABAAAAAAAAAAEAAAADAAAABwAAAAT////5AAAABf//////////AAAABv/f////////AAAADwAAAAh0cmFuc2ZlcgAAAA4AAAARYSBzdHJpbmcgYXJndW1lbnQAAAAAAAANAAAACHNvcm9hdXRoAAAAEgAAAAAAAAAAz6jBVZ18bdAZ89o/z1KtsAtZLEVfBdAv1p+xbM0DKeQAAAASAAAAAYmE7X30b45MYaXTaJFLqwnSu1roQN5gka4hj9fxQOGyAAAAEAAAAAEAAAACAAAAAwAAAAEAAAADAAAAAgAAABEAAAABAAAAAQAAAA8AAAAGYW1vdW50AAAAAAAK//////////8AAAAAAAAAKgAAAAA=",
       "payload_hex": "d176f5dfe4f9f11aa3aba28a55c69a5421e0afe437bda550d9dfc26f8dc3ee28"
     },
+    "FuzzInspect/v2_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAAAAAABNGtkPHfWh6JUXRpIt4YVGsrl/6oOta9g9cbzo/AfqtEAAAAIdHJhbnNmZXIAAAANAAAAAQAAAAAAAAABAAAAAwAAAAcAAAAE////+QAAAAX//////////wAAAAb/3////////wAAAA8AAAAIdHJhbnNmZXIAAAAOAAAAEWEgc3RyaW5nIGFyZ3VtZW50AAAAAAAADQAAAAhzb3JvYXV0aAAAABIAAAAAAAAAAM+owVWdfG3QGfPaP89SrbALWSxFXwXQL9afsWzNAynkAAAAEgAAAAGJhO199G+OTGGl02iRS6sJ0rta6EDeYJGuIY/X8UDhsgAAABAAAAABAAAAAgAAAAMAAAABAAAAAwAAAAIAAAARAAAAAQAAAAEAAAAPAAAABmFtb3VudAAAAAAACv//////////AAAAAAAAACoAAAAA",
+      "payload_hex": "234c80770a3dcf2f628a1f0aabac82f180f0ec510461c419574307c255caea00"
+    },
     "FuzzInspect/v2_create_contract_0": {
       "operation": "preimage",
       "status": "ok",
       "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyf/////////8AEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAEAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/yla+gJ0aKcAJc8BX14wX5ZFCAdFUulvRQqgHs/OXdO+6AAAAAC7YjTWHM5NmGIvukUldMVZb23t8CkRvR1zYATfTLT2+AAAAAA==",
       "payload_hex": "40d0361302a0722d33037d9d388f68e9930be349a01634bea2ad85d5c241d1e6"
+    },
+    "FuzzInspect/v2_create_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAEAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/yla+gJ0aKcAJc8BX14wX5ZFCAdFUulvRQqgHs/OXdO+6AAAAAC7YjTWHM5NmGIvukUldMVZb23t8CkRvR1zYATfTLT2+AAAAAA==",
+      "payload_hex": "e1a18c3b42d13794e69d0b3492974c0acd04ec9fc2ef273956f1bcac4ebedcb6"
+    },
+    "FuzzInspect/v2_create_contract_v2_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAIAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ynIE9VZ4/NyR9yljz60wMwq+a8650wcyyOkAR4dX84LmAAAAAGdb3QuIU8jpIh3UwCEAWzCi63k1gASHWxujTM6/DR7DAAAAAAAAAAA=",
+      "payload_hex": "ffcc5babbfca025b8d4de46ae8dae0e1951702ad6331446d639c4b9d5f043aab"
     },
     "FuzzInspect/v2_empty_args_0": {
       "operation": "preimage",
@@ -332,6 +488,36 @@
       "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAAAAAABNGtkPHfWh6JUXRpIt4YVGsrl/6oOta9g9cbzo/AfqtEAAAAIdHJhbnNmZXIAAAANAAAAAQAAAAAAAAABAAAAAwAAAAcAAAAE////+QAAAAX//////////wAAAAb/3////////wAAAA8AAAAIdHJhbnNmZXIAAAAOAAAAEWEgc3RyaW5nIGFyZ3VtZW50AAAAAAAADQAAAAhzb3JvYXV0aAAAABIAAAAAAAAAAM+owVWdfG3QGfPaP89SrbALWSxFXwXQL9afsWzNAynkAAAAEgAAAAGJhO199G+OTGGl02iRS6sJ0rta6EDeYJGuIY/X8UDhsgAAABAAAAABAAAAAgAAAAMAAAABAAAAAwAAAAIAAAARAAAAAQAAAAEAAAAPAAAABmFtb3VudAAAAAAACv//////////AAAAAAAAACoAAAAA",
       "payload_hex": "234c80770a3dcf2f628a1f0aabac82f180f0ec510461c419574307c255caea00"
     },
+    "FuzzPreimage/delegates_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAAAAAABNGtkPHfWh6JUXRpIt4YVGsrl/6oOta9g9cbzo/AfqtEAAAAIdHJhbnNmZXIAAAANAAAAAQAAAAAAAAABAAAAAwAAAAcAAAAE////+QAAAAX//////////wAAAAb/3////////wAAAA8AAAAIdHJhbnNmZXIAAAAOAAAAEWEgc3RyaW5nIGFyZ3VtZW50AAAAAAAADQAAAAhzb3JvYXV0aAAAABIAAAAAAAAAAM+owVWdfG3QGfPaP89SrbALWSxFXwXQL9afsWzNAynkAAAAEgAAAAGJhO199G+OTGGl02iRS6sJ0rta6EDeYJGuIY/X8UDhsgAAABAAAAABAAAAAgAAAAMAAAABAAAAAwAAAAIAAAARAAAAAQAAAAEAAAAPAAAABmFtb3VudAAAAAAACv//////////AAAAAAAAACoAAAAA",
+      "payload_hex": "234c80770a3dcf2f628a1f0aabac82f180f0ec510461c419574307c255caea00"
+    },
+    "FuzzPreimage/delegates_create_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAEAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/yla+gJ0aKcAJc8BX14wX5ZFCAdFUulvRQqgHs/OXdO+6AAAAAC7YjTWHM5NmGIvukUldMVZb23t8CkRvR1zYATfTLT2+AAAAAA==",
+      "payload_hex": "e1a18c3b42d13794e69d0b3492974c0acd04ec9fc2ef273956f1bcac4ebedcb6"
+    },
+    "FuzzPreimage/delegates_create_contract_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAEAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/yla+gJ0aKcAJc8BX14wX5ZFCAdFUulvRQqgHs/OXdO+6AAAAAC7YjTWHM5NmGIvukUldMVZb23t8CkRvR1zYATfTLT2+AAAAAA==",
+      "payload_hex": "e1a18c3b42d13794e69d0b3492974c0acd04ec9fc2ef273956f1bcac4ebedcb6"
+    },
+    "FuzzPreimage/delegates_create_contract_v2_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAIAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ynIE9VZ4/NyR9yljz60wMwq+a8650wcyyOkAR4dX84LmAAAAAGdb3QuIU8jpIh3UwCEAWzCi63k1gASHWxujTM6/DR7DAAAAAAAAAAA=",
+      "payload_hex": "ffcc5babbfca025b8d4de46ae8dae0e1951702ad6331446d639c4b9d5f043aab"
+    },
+    "FuzzPreimage/delegates_create_contract_v2_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAIAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ynIE9VZ4/NyR9yljz60wMwq+a8650wcyyOkAR4dX84LmAAAAAGdb3QuIU8jpIh3UwCEAWzCi63k1gASHWxujTM6/DR7DAAAAAAAAAAA=",
+      "payload_hex": "ffcc5babbfca025b8d4de46ae8dae0e1951702ad6331446d639c4b9d5f043aab"
+    },
     "FuzzPreimage/delegates_from_legacy_0": {
       "operation": "preimage",
       "status": "ok",
@@ -380,6 +566,24 @@
       "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAAAAAABNGtkPHfWh6JUXRpIt4YVGsrl/6oOta9g9cbzo/AfqtEAAAAIdHJhbnNmZXIAAAANAAAAAQAAAAAAAAABAAAAAwAAAAcAAAAE////+QAAAAX//////////wAAAAb/3////////wAAAA8AAAAIdHJhbnNmZXIAAAAOAAAAEWEgc3RyaW5nIGFyZ3VtZW50AAAAAAAADQAAAAhzb3JvYXV0aAAAABIAAAAAAAAAAM+owVWdfG3QGfPaP89SrbALWSxFXwXQL9afsWzNAynkAAAAEgAAAAGJhO199G+OTGGl02iRS6sJ0rta6EDeYJGuIY/X8UDhsgAAABAAAAABAAAAAgAAAAMAAAABAAAAAwAAAAIAAAARAAAAAQAAAAEAAAAPAAAABmFtb3VudAAAAAAACv//////////AAAAAAAAACoAAAAA",
       "payload_hex": "234c80770a3dcf2f628a1f0aabac82f180f0ec510461c419574307c255caea00"
     },
+    "FuzzPreimage/legacy_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACc7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAE0a2Q8d9aHolRdGki3hhUayuX/qg61r2D1xvOj8B+q0QAAAAh0cmFuc2ZlcgAAAA0AAAABAAAAAAAAAAEAAAADAAAABwAAAAT////5AAAABf//////////AAAABv/f////////AAAADwAAAAh0cmFuc2ZlcgAAAA4AAAARYSBzdHJpbmcgYXJndW1lbnQAAAAAAAANAAAACHNvcm9hdXRoAAAAEgAAAAAAAAAAz6jBVZ18bdAZ89o/z1KtsAtZLEVfBdAv1p+xbM0DKeQAAAASAAAAAYmE7X30b45MYaXTaJFLqwnSu1roQN5gka4hj9fxQOGyAAAAEAAAAAEAAAACAAAAAwAAAAEAAAADAAAAAgAAABEAAAABAAAAAQAAAA8AAAAGYW1vdW50AAAAAAAK//////////8AAAAAAAAAKgAAAAA=",
+      "payload_hex": "5dd421bd7c8454d1e152e4418b3c879cf4b7b5ba6442329c6b549a692937f8e8"
+    },
+    "FuzzPreimage/legacy_create_contract_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACc7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAQAAAAAAAAAAAAAAALe22Ckt4SgwewMPMpCz35B+5CbXF9jlkDKdqTwzqH/KVr6AnRopwAlzwFfXjBflkUIB0VS6W9FCqAez85d077oAAAAALtiNNYczk2YYi+6RSV0xVlvbe3wKRG9HXNgBN9MtPb4AAAAA",
+      "payload_hex": "314759bbcc5d27c60a2f019a05aa9dacaa9208a4436691e5942ce7f99ea3b9f9"
+    },
+    "FuzzPreimage/legacy_create_contract_v2_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACc7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAgAAAAAAAAAAAAAAALe22Ckt4SgwewMPMpCz35B+5CbXF9jlkDKdqTwzqH/KcgT1Vnj83JH3KWPPrTAzCr5rzrnTBzLI6QBHh1fzguYAAAAAZ1vdC4hTyOkiHdTAIQBbMKLreTWABIdbG6NMzr8NHsMAAAAAAAAAAA==",
+      "payload_hex": "3c24684211df876647a84e6af92c8457008c54e84c17a203c56c595c25393aae"
+    },
     "FuzzPreimage/legacy_negative_nonce_0": {
       "operation": "preimage",
       "status": "ok",
@@ -397,6 +601,18 @@
       "status": "ok",
       "preimage_xdr": "AAAACc7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAE0a2Q8d9aHolRdGki3hhUayuX/qg61r2D1xvOj8B+q0QAAAAh0cmFuc2ZlcgAAAA0AAAABAAAAAAAAAAEAAAADAAAABwAAAAT////5AAAABf//////////AAAABv/f////////AAAADwAAAAh0cmFuc2ZlcgAAAA4AAAARYSBzdHJpbmcgYXJndW1lbnQAAAAAAAANAAAACHNvcm9hdXRoAAAAEgAAAAAAAAAAz6jBVZ18bdAZ89o/z1KtsAtZLEVfBdAv1p+xbM0DKeQAAAASAAAAAYmE7X30b45MYaXTaJFLqwnSu1roQN5gka4hj9fxQOGyAAAAEAAAAAEAAAACAAAAAwAAAAEAAAADAAAAAgAAABEAAAABAAAAAQAAAA8AAAAGYW1vdW50AAAAAAAK//////////8AAAAAAAAAKgAAAAA=",
       "payload_hex": "5dd421bd7c8454d1e152e4418b3c879cf4b7b5ba6442329c6b549a692937f8e8"
+    },
+    "FuzzPreimage/sa_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "reject"
+    },
+    "FuzzPreimage/sa_create_contract_testnet_0": {
+      "operation": "preimage",
+      "status": "reject"
+    },
+    "FuzzPreimage/sa_create_contract_v2_testnet_0": {
+      "operation": "preimage",
+      "status": "reject"
     },
     "FuzzPreimage/source_account_public_0": {
       "operation": "preimage",
@@ -424,11 +640,29 @@
       "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAVtW+BhIKyqLBNpwogMsxGuCYtEuLkbVKy3d3fDURbwRAAAAAAAAAAE0a2Q8d9aHolRdGki3hhUayuX/qg61r2D1xvOj8B+q0QAAAAh0cmFuc2ZlcgAAAA0AAAABAAAAAAAAAAEAAAADAAAABwAAAAT////5AAAABf//////////AAAABv/f////////AAAADwAAAAh0cmFuc2ZlcgAAAA4AAAARYSBzdHJpbmcgYXJndW1lbnQAAAAAAAANAAAACHNvcm9hdXRoAAAAEgAAAAAAAAAAz6jBVZ18bdAZ89o/z1KtsAtZLEVfBdAv1p+xbM0DKeQAAAASAAAAAYmE7X30b45MYaXTaJFLqwnSu1roQN5gka4hj9fxQOGyAAAAEAAAAAEAAAACAAAAAwAAAAEAAAADAAAAAgAAABEAAAABAAAAAQAAAA8AAAAGYW1vdW50AAAAAAAK//////////8AAAAAAAAAKgAAAAA=",
       "payload_hex": "d176f5dfe4f9f11aa3aba28a55c69a5421e0afe437bda550d9dfc26f8dc3ee28"
     },
+    "FuzzPreimage/v2_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAAAAAABNGtkPHfWh6JUXRpIt4YVGsrl/6oOta9g9cbzo/AfqtEAAAAIdHJhbnNmZXIAAAANAAAAAQAAAAAAAAABAAAAAwAAAAcAAAAE////+QAAAAX//////////wAAAAb/3////////wAAAA8AAAAIdHJhbnNmZXIAAAAOAAAAEWEgc3RyaW5nIGFyZ3VtZW50AAAAAAAADQAAAAhzb3JvYXV0aAAAABIAAAAAAAAAAM+owVWdfG3QGfPaP89SrbALWSxFXwXQL9afsWzNAynkAAAAEgAAAAGJhO199G+OTGGl02iRS6sJ0rta6EDeYJGuIY/X8UDhsgAAABAAAAABAAAAAgAAAAMAAAABAAAAAwAAAAIAAAARAAAAAQAAAAEAAAAPAAAABmFtb3VudAAAAAAACv//////////AAAAAAAAACoAAAAA",
+      "payload_hex": "234c80770a3dcf2f628a1f0aabac82f180f0ec510461c419574307c255caea00"
+    },
     "FuzzPreimage/v2_create_contract_0": {
       "operation": "preimage",
       "status": "ok",
       "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyf/////////8AEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAEAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/yla+gJ0aKcAJc8BX14wX5ZFCAdFUulvRQqgHs/OXdO+6AAAAAC7YjTWHM5NmGIvukUldMVZb23t8CkRvR1zYATfTLT2+AAAAAA==",
       "payload_hex": "40d0361302a0722d33037d9d388f68e9930be349a01634bea2ad85d5c241d1e6"
+    },
+    "FuzzPreimage/v2_create_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAEAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/yla+gJ0aKcAJc8BX14wX5ZFCAdFUulvRQqgHs/OXdO+6AAAAAC7YjTWHM5NmGIvukUldMVZb23t8CkRvR1zYATfTLT2+AAAAAA==",
+      "payload_hex": "e1a18c3b42d13794e69d0b3492974c0acd04ec9fc2ef273956f1bcac4ebedcb6"
+    },
+    "FuzzPreimage/v2_create_contract_v2_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAIAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ynIE9VZ4/NyR9yljz60wMwq+a8650wcyyOkAR4dX84LmAAAAAGdb3QuIU8jpIh3UwCEAWzCi63k1gASHWxujTM6/DR7DAAAAAAAAAAA=",
+      "payload_hex": "ffcc5babbfca025b8d4de46ae8dae0e1951702ad6331446d639c4b9d5f043aab"
     },
     "FuzzPreimage/v2_empty_args_0": {
       "operation": "preimage",
@@ -478,6 +712,36 @@
       "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAAAAAABNGtkPHfWh6JUXRpIt4YVGsrl/6oOta9g9cbzo/AfqtEAAAAIdHJhbnNmZXIAAAANAAAAAQAAAAAAAAABAAAAAwAAAAcAAAAE////+QAAAAX//////////wAAAAb/3////////wAAAA8AAAAIdHJhbnNmZXIAAAAOAAAAEWEgc3RyaW5nIGFyZ3VtZW50AAAAAAAADQAAAAhzb3JvYXV0aAAAABIAAAAAAAAAAM+owVWdfG3QGfPaP89SrbALWSxFXwXQL9afsWzNAynkAAAAEgAAAAGJhO199G+OTGGl02iRS6sJ0rta6EDeYJGuIY/X8UDhsgAAABAAAAABAAAAAgAAAAMAAAABAAAAAwAAAAIAAAARAAAAAQAAAAEAAAAPAAAABmFtb3VudAAAAAAACv//////////AAAAAAAAACoAAAAA",
       "payload_hex": "234c80770a3dcf2f628a1f0aabac82f180f0ec510461c419574307c255caea00"
     },
+    "FuzzValidateDelegateOrder/delegates_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAAAAAABNGtkPHfWh6JUXRpIt4YVGsrl/6oOta9g9cbzo/AfqtEAAAAIdHJhbnNmZXIAAAANAAAAAQAAAAAAAAABAAAAAwAAAAcAAAAE////+QAAAAX//////////wAAAAb/3////////wAAAA8AAAAIdHJhbnNmZXIAAAAOAAAAEWEgc3RyaW5nIGFyZ3VtZW50AAAAAAAADQAAAAhzb3JvYXV0aAAAABIAAAAAAAAAAM+owVWdfG3QGfPaP89SrbALWSxFXwXQL9afsWzNAynkAAAAEgAAAAGJhO199G+OTGGl02iRS6sJ0rta6EDeYJGuIY/X8UDhsgAAABAAAAABAAAAAgAAAAMAAAABAAAAAwAAAAIAAAARAAAAAQAAAAEAAAAPAAAABmFtb3VudAAAAAAACv//////////AAAAAAAAACoAAAAA",
+      "payload_hex": "234c80770a3dcf2f628a1f0aabac82f180f0ec510461c419574307c255caea00"
+    },
+    "FuzzValidateDelegateOrder/delegates_create_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAEAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/yla+gJ0aKcAJc8BX14wX5ZFCAdFUulvRQqgHs/OXdO+6AAAAAC7YjTWHM5NmGIvukUldMVZb23t8CkRvR1zYATfTLT2+AAAAAA==",
+      "payload_hex": "e1a18c3b42d13794e69d0b3492974c0acd04ec9fc2ef273956f1bcac4ebedcb6"
+    },
+    "FuzzValidateDelegateOrder/delegates_create_contract_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAEAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/yla+gJ0aKcAJc8BX14wX5ZFCAdFUulvRQqgHs/OXdO+6AAAAAC7YjTWHM5NmGIvukUldMVZb23t8CkRvR1zYATfTLT2+AAAAAA==",
+      "payload_hex": "e1a18c3b42d13794e69d0b3492974c0acd04ec9fc2ef273956f1bcac4ebedcb6"
+    },
+    "FuzzValidateDelegateOrder/delegates_create_contract_v2_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAIAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ynIE9VZ4/NyR9yljz60wMwq+a8650wcyyOkAR4dX84LmAAAAAGdb3QuIU8jpIh3UwCEAWzCi63k1gASHWxujTM6/DR7DAAAAAAAAAAA=",
+      "payload_hex": "ffcc5babbfca025b8d4de46ae8dae0e1951702ad6331446d639c4b9d5f043aab"
+    },
+    "FuzzValidateDelegateOrder/delegates_create_contract_v2_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAIAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ynIE9VZ4/NyR9yljz60wMwq+a8650wcyyOkAR4dX84LmAAAAAGdb3QuIU8jpIh3UwCEAWzCi63k1gASHWxujTM6/DR7DAAAAAAAAAAA=",
+      "payload_hex": "ffcc5babbfca025b8d4de46ae8dae0e1951702ad6331446d639c4b9d5f043aab"
+    },
     "FuzzValidateDelegateOrder/delegates_from_legacy_0": {
       "operation": "preimage",
       "status": "ok",
@@ -526,6 +790,24 @@
       "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAAAAAABNGtkPHfWh6JUXRpIt4YVGsrl/6oOta9g9cbzo/AfqtEAAAAIdHJhbnNmZXIAAAANAAAAAQAAAAAAAAABAAAAAwAAAAcAAAAE////+QAAAAX//////////wAAAAb/3////////wAAAA8AAAAIdHJhbnNmZXIAAAAOAAAAEWEgc3RyaW5nIGFyZ3VtZW50AAAAAAAADQAAAAhzb3JvYXV0aAAAABIAAAAAAAAAAM+owVWdfG3QGfPaP89SrbALWSxFXwXQL9afsWzNAynkAAAAEgAAAAGJhO199G+OTGGl02iRS6sJ0rta6EDeYJGuIY/X8UDhsgAAABAAAAABAAAAAgAAAAMAAAABAAAAAwAAAAIAAAARAAAAAQAAAAEAAAAPAAAABmFtb3VudAAAAAAACv//////////AAAAAAAAACoAAAAA",
       "payload_hex": "234c80770a3dcf2f628a1f0aabac82f180f0ec510461c419574307c255caea00"
     },
+    "FuzzValidateDelegateOrder/legacy_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACc7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAE0a2Q8d9aHolRdGki3hhUayuX/qg61r2D1xvOj8B+q0QAAAAh0cmFuc2ZlcgAAAA0AAAABAAAAAAAAAAEAAAADAAAABwAAAAT////5AAAABf//////////AAAABv/f////////AAAADwAAAAh0cmFuc2ZlcgAAAA4AAAARYSBzdHJpbmcgYXJndW1lbnQAAAAAAAANAAAACHNvcm9hdXRoAAAAEgAAAAAAAAAAz6jBVZ18bdAZ89o/z1KtsAtZLEVfBdAv1p+xbM0DKeQAAAASAAAAAYmE7X30b45MYaXTaJFLqwnSu1roQN5gka4hj9fxQOGyAAAAEAAAAAEAAAACAAAAAwAAAAEAAAADAAAAAgAAABEAAAABAAAAAQAAAA8AAAAGYW1vdW50AAAAAAAK//////////8AAAAAAAAAKgAAAAA=",
+      "payload_hex": "5dd421bd7c8454d1e152e4418b3c879cf4b7b5ba6442329c6b549a692937f8e8"
+    },
+    "FuzzValidateDelegateOrder/legacy_create_contract_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACc7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAQAAAAAAAAAAAAAAALe22Ckt4SgwewMPMpCz35B+5CbXF9jlkDKdqTwzqH/KVr6AnRopwAlzwFfXjBflkUIB0VS6W9FCqAez85d077oAAAAALtiNNYczk2YYi+6RSV0xVlvbe3wKRG9HXNgBN9MtPb4AAAAA",
+      "payload_hex": "314759bbcc5d27c60a2f019a05aa9dacaa9208a4436691e5942ce7f99ea3b9f9"
+    },
+    "FuzzValidateDelegateOrder/legacy_create_contract_v2_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACc7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAgAAAAAAAAAAAAAAALe22Ckt4SgwewMPMpCz35B+5CbXF9jlkDKdqTwzqH/KcgT1Vnj83JH3KWPPrTAzCr5rzrnTBzLI6QBHh1fzguYAAAAAZ1vdC4hTyOkiHdTAIQBbMKLreTWABIdbG6NMzr8NHsMAAAAAAAAAAA==",
+      "payload_hex": "3c24684211df876647a84e6af92c8457008c54e84c17a203c56c595c25393aae"
+    },
     "FuzzValidateDelegateOrder/legacy_negative_nonce_0": {
       "operation": "preimage",
       "status": "ok",
@@ -543,6 +825,18 @@
       "status": "ok",
       "preimage_xdr": "AAAACc7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAE0a2Q8d9aHolRdGki3hhUayuX/qg61r2D1xvOj8B+q0QAAAAh0cmFuc2ZlcgAAAA0AAAABAAAAAAAAAAEAAAADAAAABwAAAAT////5AAAABf//////////AAAABv/f////////AAAADwAAAAh0cmFuc2ZlcgAAAA4AAAARYSBzdHJpbmcgYXJndW1lbnQAAAAAAAANAAAACHNvcm9hdXRoAAAAEgAAAAAAAAAAz6jBVZ18bdAZ89o/z1KtsAtZLEVfBdAv1p+xbM0DKeQAAAASAAAAAYmE7X30b45MYaXTaJFLqwnSu1roQN5gka4hj9fxQOGyAAAAEAAAAAEAAAACAAAAAwAAAAEAAAADAAAAAgAAABEAAAABAAAAAQAAAA8AAAAGYW1vdW50AAAAAAAK//////////8AAAAAAAAAKgAAAAA=",
       "payload_hex": "5dd421bd7c8454d1e152e4418b3c879cf4b7b5ba6442329c6b549a692937f8e8"
+    },
+    "FuzzValidateDelegateOrder/sa_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "reject"
+    },
+    "FuzzValidateDelegateOrder/sa_create_contract_testnet_0": {
+      "operation": "preimage",
+      "status": "reject"
+    },
+    "FuzzValidateDelegateOrder/sa_create_contract_v2_testnet_0": {
+      "operation": "preimage",
+      "status": "reject"
     },
     "FuzzValidateDelegateOrder/source_account_public_0": {
       "operation": "preimage",
@@ -570,11 +864,29 @@
       "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAVtW+BhIKyqLBNpwogMsxGuCYtEuLkbVKy3d3fDURbwRAAAAAAAAAAE0a2Q8d9aHolRdGki3hhUayuX/qg61r2D1xvOj8B+q0QAAAAh0cmFuc2ZlcgAAAA0AAAABAAAAAAAAAAEAAAADAAAABwAAAAT////5AAAABf//////////AAAABv/f////////AAAADwAAAAh0cmFuc2ZlcgAAAA4AAAARYSBzdHJpbmcgYXJndW1lbnQAAAAAAAANAAAACHNvcm9hdXRoAAAAEgAAAAAAAAAAz6jBVZ18bdAZ89o/z1KtsAtZLEVfBdAv1p+xbM0DKeQAAAASAAAAAYmE7X30b45MYaXTaJFLqwnSu1roQN5gka4hj9fxQOGyAAAAEAAAAAEAAAACAAAAAwAAAAEAAAADAAAAAgAAABEAAAABAAAAAQAAAA8AAAAGYW1vdW50AAAAAAAK//////////8AAAAAAAAAKgAAAAA=",
       "payload_hex": "d176f5dfe4f9f11aa3aba28a55c69a5421e0afe437bda550d9dfc26f8dc3ee28"
     },
+    "FuzzValidateDelegateOrder/v2_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAAAAAABNGtkPHfWh6JUXRpIt4YVGsrl/6oOta9g9cbzo/AfqtEAAAAIdHJhbnNmZXIAAAANAAAAAQAAAAAAAAABAAAAAwAAAAcAAAAE////+QAAAAX//////////wAAAAb/3////////wAAAA8AAAAIdHJhbnNmZXIAAAAOAAAAEWEgc3RyaW5nIGFyZ3VtZW50AAAAAAAADQAAAAhzb3JvYXV0aAAAABIAAAAAAAAAAM+owVWdfG3QGfPaP89SrbALWSxFXwXQL9afsWzNAynkAAAAEgAAAAGJhO199G+OTGGl02iRS6sJ0rta6EDeYJGuIY/X8UDhsgAAABAAAAABAAAAAgAAAAMAAAABAAAAAwAAAAIAAAARAAAAAQAAAAEAAAAPAAAABmFtb3VudAAAAAAACv//////////AAAAAAAAACoAAAAA",
+      "payload_hex": "234c80770a3dcf2f628a1f0aabac82f180f0ec510461c419574307c255caea00"
+    },
     "FuzzValidateDelegateOrder/v2_create_contract_0": {
       "operation": "preimage",
       "status": "ok",
       "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyf/////////8AEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAEAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/yla+gJ0aKcAJc8BX14wX5ZFCAdFUulvRQqgHs/OXdO+6AAAAAC7YjTWHM5NmGIvukUldMVZb23t8CkRvR1zYATfTLT2+AAAAAA==",
       "payload_hex": "40d0361302a0722d33037d9d388f68e9930be349a01634bea2ad85d5c241d1e6"
+    },
+    "FuzzValidateDelegateOrder/v2_create_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAEAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/yla+gJ0aKcAJc8BX14wX5ZFCAdFUulvRQqgHs/OXdO+6AAAAAC7YjTWHM5NmGIvukUldMVZb23t8CkRvR1zYATfTLT2+AAAAAA==",
+      "payload_hex": "e1a18c3b42d13794e69d0b3492974c0acd04ec9fc2ef273956f1bcac4ebedcb6"
+    },
+    "FuzzValidateDelegateOrder/v2_create_contract_v2_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAIAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ynIE9VZ4/NyR9yljz60wMwq+a8650wcyyOkAR4dX84LmAAAAAGdb3QuIU8jpIh3UwCEAWzCi63k1gASHWxujTM6/DR7DAAAAAAAAAAA=",
+      "payload_hex": "ffcc5babbfca025b8d4de46ae8dae0e1951702ad6331446d639c4b9d5f043aab"
     },
     "FuzzValidateDelegateOrder/v2_empty_args_0": {
       "operation": "preimage",
@@ -624,6 +936,36 @@
       "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAAAAAABNGtkPHfWh6JUXRpIt4YVGsrl/6oOta9g9cbzo/AfqtEAAAAIdHJhbnNmZXIAAAANAAAAAQAAAAAAAAABAAAAAwAAAAcAAAAE////+QAAAAX//////////wAAAAb/3////////wAAAA8AAAAIdHJhbnNmZXIAAAAOAAAAEWEgc3RyaW5nIGFyZ3VtZW50AAAAAAAADQAAAAhzb3JvYXV0aAAAABIAAAAAAAAAAM+owVWdfG3QGfPaP89SrbALWSxFXwXQL9afsWzNAynkAAAAEgAAAAGJhO199G+OTGGl02iRS6sJ0rta6EDeYJGuIY/X8UDhsgAAABAAAAABAAAAAgAAAAMAAAABAAAAAwAAAAIAAAARAAAAAQAAAAEAAAAPAAAABmFtb3VudAAAAAAACv//////////AAAAAAAAACoAAAAA",
       "payload_hex": "234c80770a3dcf2f628a1f0aabac82f180f0ec510461c419574307c255caea00"
     },
+    "FuzzVerifyEntry/delegates_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAAAAAABNGtkPHfWh6JUXRpIt4YVGsrl/6oOta9g9cbzo/AfqtEAAAAIdHJhbnNmZXIAAAANAAAAAQAAAAAAAAABAAAAAwAAAAcAAAAE////+QAAAAX//////////wAAAAb/3////////wAAAA8AAAAIdHJhbnNmZXIAAAAOAAAAEWEgc3RyaW5nIGFyZ3VtZW50AAAAAAAADQAAAAhzb3JvYXV0aAAAABIAAAAAAAAAAM+owVWdfG3QGfPaP89SrbALWSxFXwXQL9afsWzNAynkAAAAEgAAAAGJhO199G+OTGGl02iRS6sJ0rta6EDeYJGuIY/X8UDhsgAAABAAAAABAAAAAgAAAAMAAAABAAAAAwAAAAIAAAARAAAAAQAAAAEAAAAPAAAABmFtb3VudAAAAAAACv//////////AAAAAAAAACoAAAAA",
+      "payload_hex": "234c80770a3dcf2f628a1f0aabac82f180f0ec510461c419574307c255caea00"
+    },
+    "FuzzVerifyEntry/delegates_create_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAEAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/yla+gJ0aKcAJc8BX14wX5ZFCAdFUulvRQqgHs/OXdO+6AAAAAC7YjTWHM5NmGIvukUldMVZb23t8CkRvR1zYATfTLT2+AAAAAA==",
+      "payload_hex": "e1a18c3b42d13794e69d0b3492974c0acd04ec9fc2ef273956f1bcac4ebedcb6"
+    },
+    "FuzzVerifyEntry/delegates_create_contract_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAEAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/yla+gJ0aKcAJc8BX14wX5ZFCAdFUulvRQqgHs/OXdO+6AAAAAC7YjTWHM5NmGIvukUldMVZb23t8CkRvR1zYATfTLT2+AAAAAA==",
+      "payload_hex": "e1a18c3b42d13794e69d0b3492974c0acd04ec9fc2ef273956f1bcac4ebedcb6"
+    },
+    "FuzzVerifyEntry/delegates_create_contract_v2_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAIAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ynIE9VZ4/NyR9yljz60wMwq+a8650wcyyOkAR4dX84LmAAAAAGdb3QuIU8jpIh3UwCEAWzCi63k1gASHWxujTM6/DR7DAAAAAAAAAAA=",
+      "payload_hex": "ffcc5babbfca025b8d4de46ae8dae0e1951702ad6331446d639c4b9d5f043aab"
+    },
+    "FuzzVerifyEntry/delegates_create_contract_v2_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAIAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ynIE9VZ4/NyR9yljz60wMwq+a8650wcyyOkAR4dX84LmAAAAAGdb3QuIU8jpIh3UwCEAWzCi63k1gASHWxujTM6/DR7DAAAAAAAAAAA=",
+      "payload_hex": "ffcc5babbfca025b8d4de46ae8dae0e1951702ad6331446d639c4b9d5f043aab"
+    },
     "FuzzVerifyEntry/delegates_from_legacy_0": {
       "operation": "preimage",
       "status": "ok",
@@ -672,6 +1014,24 @@
       "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAAAAAABNGtkPHfWh6JUXRpIt4YVGsrl/6oOta9g9cbzo/AfqtEAAAAIdHJhbnNmZXIAAAANAAAAAQAAAAAAAAABAAAAAwAAAAcAAAAE////+QAAAAX//////////wAAAAb/3////////wAAAA8AAAAIdHJhbnNmZXIAAAAOAAAAEWEgc3RyaW5nIGFyZ3VtZW50AAAAAAAADQAAAAhzb3JvYXV0aAAAABIAAAAAAAAAAM+owVWdfG3QGfPaP89SrbALWSxFXwXQL9afsWzNAynkAAAAEgAAAAGJhO199G+OTGGl02iRS6sJ0rta6EDeYJGuIY/X8UDhsgAAABAAAAABAAAAAgAAAAMAAAABAAAAAwAAAAIAAAARAAAAAQAAAAEAAAAPAAAABmFtb3VudAAAAAAACv//////////AAAAAAAAACoAAAAA",
       "payload_hex": "234c80770a3dcf2f628a1f0aabac82f180f0ec510461c419574307c255caea00"
     },
+    "FuzzVerifyEntry/legacy_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACc7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAE0a2Q8d9aHolRdGki3hhUayuX/qg61r2D1xvOj8B+q0QAAAAh0cmFuc2ZlcgAAAA0AAAABAAAAAAAAAAEAAAADAAAABwAAAAT////5AAAABf//////////AAAABv/f////////AAAADwAAAAh0cmFuc2ZlcgAAAA4AAAARYSBzdHJpbmcgYXJndW1lbnQAAAAAAAANAAAACHNvcm9hdXRoAAAAEgAAAAAAAAAAz6jBVZ18bdAZ89o/z1KtsAtZLEVfBdAv1p+xbM0DKeQAAAASAAAAAYmE7X30b45MYaXTaJFLqwnSu1roQN5gka4hj9fxQOGyAAAAEAAAAAEAAAACAAAAAwAAAAEAAAADAAAAAgAAABEAAAABAAAAAQAAAA8AAAAGYW1vdW50AAAAAAAK//////////8AAAAAAAAAKgAAAAA=",
+      "payload_hex": "5dd421bd7c8454d1e152e4418b3c879cf4b7b5ba6442329c6b549a692937f8e8"
+    },
+    "FuzzVerifyEntry/legacy_create_contract_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACc7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAQAAAAAAAAAAAAAAALe22Ckt4SgwewMPMpCz35B+5CbXF9jlkDKdqTwzqH/KVr6AnRopwAlzwFfXjBflkUIB0VS6W9FCqAez85d077oAAAAALtiNNYczk2YYi+6RSV0xVlvbe3wKRG9HXNgBN9MtPb4AAAAA",
+      "payload_hex": "314759bbcc5d27c60a2f019a05aa9dacaa9208a4436691e5942ce7f99ea3b9f9"
+    },
+    "FuzzVerifyEntry/legacy_create_contract_v2_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACc7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAgAAAAAAAAAAAAAAALe22Ckt4SgwewMPMpCz35B+5CbXF9jlkDKdqTwzqH/KcgT1Vnj83JH3KWPPrTAzCr5rzrnTBzLI6QBHh1fzguYAAAAAZ1vdC4hTyOkiHdTAIQBbMKLreTWABIdbG6NMzr8NHsMAAAAAAAAAAA==",
+      "payload_hex": "3c24684211df876647a84e6af92c8457008c54e84c17a203c56c595c25393aae"
+    },
     "FuzzVerifyEntry/legacy_negative_nonce_0": {
       "operation": "preimage",
       "status": "ok",
@@ -689,6 +1049,18 @@
       "status": "ok",
       "preimage_xdr": "AAAACc7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAE0a2Q8d9aHolRdGki3hhUayuX/qg61r2D1xvOj8B+q0QAAAAh0cmFuc2ZlcgAAAA0AAAABAAAAAAAAAAEAAAADAAAABwAAAAT////5AAAABf//////////AAAABv/f////////AAAADwAAAAh0cmFuc2ZlcgAAAA4AAAARYSBzdHJpbmcgYXJndW1lbnQAAAAAAAANAAAACHNvcm9hdXRoAAAAEgAAAAAAAAAAz6jBVZ18bdAZ89o/z1KtsAtZLEVfBdAv1p+xbM0DKeQAAAASAAAAAYmE7X30b45MYaXTaJFLqwnSu1roQN5gka4hj9fxQOGyAAAAEAAAAAEAAAACAAAAAwAAAAEAAAADAAAAAgAAABEAAAABAAAAAQAAAA8AAAAGYW1vdW50AAAAAAAK//////////8AAAAAAAAAKgAAAAA=",
       "payload_hex": "5dd421bd7c8454d1e152e4418b3c879cf4b7b5ba6442329c6b549a692937f8e8"
+    },
+    "FuzzVerifyEntry/sa_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "reject"
+    },
+    "FuzzVerifyEntry/sa_create_contract_testnet_0": {
+      "operation": "preimage",
+      "status": "reject"
+    },
+    "FuzzVerifyEntry/sa_create_contract_v2_testnet_0": {
+      "operation": "preimage",
+      "status": "reject"
     },
     "FuzzVerifyEntry/source_account_public_0": {
       "operation": "preimage",
@@ -716,11 +1088,29 @@
       "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAVtW+BhIKyqLBNpwogMsxGuCYtEuLkbVKy3d3fDURbwRAAAAAAAAAAE0a2Q8d9aHolRdGki3hhUayuX/qg61r2D1xvOj8B+q0QAAAAh0cmFuc2ZlcgAAAA0AAAABAAAAAAAAAAEAAAADAAAABwAAAAT////5AAAABf//////////AAAABv/f////////AAAADwAAAAh0cmFuc2ZlcgAAAA4AAAARYSBzdHJpbmcgYXJndW1lbnQAAAAAAAANAAAACHNvcm9hdXRoAAAAEgAAAAAAAAAAz6jBVZ18bdAZ89o/z1KtsAtZLEVfBdAv1p+xbM0DKeQAAAASAAAAAYmE7X30b45MYaXTaJFLqwnSu1roQN5gka4hj9fxQOGyAAAAEAAAAAEAAAACAAAAAwAAAAEAAAADAAAAAgAAABEAAAABAAAAAQAAAA8AAAAGYW1vdW50AAAAAAAK//////////8AAAAAAAAAKgAAAAA=",
       "payload_hex": "d176f5dfe4f9f11aa3aba28a55c69a5421e0afe437bda550d9dfc26f8dc3ee28"
     },
+    "FuzzVerifyEntry/v2_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAAAAAABNGtkPHfWh6JUXRpIt4YVGsrl/6oOta9g9cbzo/AfqtEAAAAIdHJhbnNmZXIAAAANAAAAAQAAAAAAAAABAAAAAwAAAAcAAAAE////+QAAAAX//////////wAAAAb/3////////wAAAA8AAAAIdHJhbnNmZXIAAAAOAAAAEWEgc3RyaW5nIGFyZ3VtZW50AAAAAAAADQAAAAhzb3JvYXV0aAAAABIAAAAAAAAAAM+owVWdfG3QGfPaP89SrbALWSxFXwXQL9afsWzNAynkAAAAEgAAAAGJhO199G+OTGGl02iRS6sJ0rta6EDeYJGuIY/X8UDhsgAAABAAAAABAAAAAgAAAAMAAAABAAAAAwAAAAIAAAARAAAAAQAAAAEAAAAPAAAABmFtb3VudAAAAAAACv//////////AAAAAAAAACoAAAAA",
+      "payload_hex": "234c80770a3dcf2f628a1f0aabac82f180f0ec510461c419574307c255caea00"
+    },
     "FuzzVerifyEntry/v2_create_contract_0": {
       "operation": "preimage",
       "status": "ok",
       "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyf/////////8AEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAEAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/yla+gJ0aKcAJc8BX14wX5ZFCAdFUulvRQqgHs/OXdO+6AAAAAC7YjTWHM5NmGIvukUldMVZb23t8CkRvR1zYATfTLT2+AAAAAA==",
       "payload_hex": "40d0361302a0722d33037d9d388f68e9930be349a01634bea2ad85d5c241d1e6"
+    },
+    "FuzzVerifyEntry/v2_create_contract_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAEAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/yla+gJ0aKcAJc8BX14wX5ZFCAdFUulvRQqgHs/OXdO+6AAAAAC7YjTWHM5NmGIvukUldMVZb23t8CkRvR1zYATfTLT2+AAAAAA==",
+      "payload_hex": "e1a18c3b42d13794e69d0b3492974c0acd04ec9fc2ef273956f1bcac4ebedcb6"
+    },
+    "FuzzVerifyEntry/v2_create_contract_v2_fn_testnet_0": {
+      "operation": "preimage",
+      "status": "ok",
+      "preimage_xdr": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyESIQ9H3pgRUAEtaHAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ygAAAAIAAAAAAAAAAAAAAAC3ttgpLeEoMHsDDzKQs9+QfuQm1xfY5ZAynak8M6h/ynIE9VZ4/NyR9yljz60wMwq+a8650wcyyOkAR4dX84LmAAAAAGdb3QuIU8jpIh3UwCEAWzCi63k1gASHWxujTM6/DR7DAAAAAAAAAAA=",
+      "payload_hex": "ffcc5babbfca025b8d4de46ae8dae0e1951702ad6331446d639c4b9d5f043aab"
     },
     "FuzzVerifyEntry/v2_empty_args_0": {
       "operation": "preimage",

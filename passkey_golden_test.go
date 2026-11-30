@@ -22,7 +22,7 @@ import (
 // vectors there is no CAP to cite. This constant names the real wallet library
 // the shape is reproduced from instead; a vector from any other build is not
 // evidence about this one.
-const passkeyReferenceLibrary = "smart-account-kit@0.8.0"
+const passkeyReferenceLibrary = "smart-account-kit@0.10.0"
 
 // passkeyVector is one recorded passkey signature-shape case, as written by
 // testdata/gen/gen-passkey.mjs.
