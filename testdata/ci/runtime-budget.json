@@ -38,6 +38,7 @@
     "rpc-drift.yml": "scheduled/manual weekly RPC replay; reports testnet drift and does not gate PRs",
     "terraform.yml": "path-filtered PR workflow; excluded from always-on PR budget by design",
     "verify-release.yml": "manual release verification workflow; not a PR gate",
+    "vulnerability-scan.yml": "scheduled/manual workflow; scans artifacts already published to their registries and does not gate PRs",
     "wallet-conformance.yml": "scheduled/manual weekly wallet conformance run; reports drift and does not gate PRs"
   }
 }
